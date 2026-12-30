@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="782" viewBox="0 0 744 782">
+<rect width="100%" height="100%" fill="#10151e"/>
+<text x="52" y="30" fill="#e7f2fc" font-size="18" font-family="sans-serif">AERO SDK training field (synthetic)</text>
+<rect x="52" y="76" width="640" height="640" fill="#293240" stroke="#cad4e0" stroke-width="2"/>
+<path d="M364 396h16m-8-8v16" stroke="#90a4b8" fill="none"/>
+<path d="M52 716L52 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M212 716L212 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M372 716L372 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M532 716L532 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M692 716L692 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 716L692 716" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 556L692 556" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 396L692 396" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 236L692 236" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 76L692 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<polygon points="492,302.66667 492,169.33333 572,169.33333 572,302.66667" fill="#8799AE" fill-opacity=".72" stroke="#8799AE" stroke-width="1.2"><title>corner-obstacle (obstacle)</title></polygon>
+<polygon points="173.13249,349.50853 246.46582,222.49147 304.20085,255.8248 230.86751,382.84186" fill="#D99460" fill-opacity=".72" stroke="#D99460" stroke-width="1.2"><title>rotated-goal (goal)</title></polygon>
+<polygon points="155.33333,599.33333 155.33333,592.66667 588.66667,592.66667 588.66667,599.33333" fill="#E4E5EC" fill-opacity=".20" stroke="#E4E5EC" stroke-width="1.2" stroke-dasharray="4 3"><title>field-marking (tape)</title></polygon>
+<path d="M158.66667 462.66667L318.66667 462.66667" stroke="#62BFCE" stroke-width="1.3"><title>raised-support</title></path>
+<text x="52" y="747" fill="#d7e1ed" font-size="13" font-family="sans-serif">96 × 96 in | +X right, +Y up | dashed = sensor-invisible</text>
+<text x="52" y="767" font-size="12" fill="#91a4b6" font-family="sans-serif">Approximation; verify measurements before use.</text>
+</svg>

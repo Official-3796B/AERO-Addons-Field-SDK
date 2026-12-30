@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": "AERO SDK training field (synthetic)",
+  "season": "Tutorial",
+  "width": 96,
+  "height": 96,
+  "source": "Original demonstration geometry for learning the Field SDK; not an official competition layout.",
+  "approximation": true,
+  "metadata": {
+    "revision": "tutorial-1",
+    "notes": "One obstacle, one rotated goal, a flat marking and a raised open support."
+  },
+  "elements": [
+    {
+      "id": "corner-obstacle", "kind": "obstacle",
+      "x": 24, "y": 24, "width": 12, "length": 20, "rotation": 0,
+      "z_min": 0, "z_max": 16, "solid": true, "sensor_visible": true,
+      "color": "#8799AE"
+    },
+    {
+      "id": "rotated-goal", "kind": "goal",
+      "x": -20, "y": 14, "width": 10, "length": 22, "rotation": 30,
+      "z_min": 0, "z_max": 10, "solid": true, "sensor_visible": true,
+      "color": "#D99460"
+    },
+    {
+      "id": "field-marking", "kind": "tape",
+      "x": 0, "y": -30, "width": 65, "length": 1, "rotation": 0,
+      "z_min": 0, "z_max": 0, "solid": false, "sensor_visible": false,
+      "color": "#E4E5EC"
+    }
+  ],
+  "segments": [
+    {
+      "kind": "raised-support",
+      "x1": -32, "y1": -10, "x2": -8, "y2": -10,
+      "z_min": 12, "z_max": 14,
+      "solid": false, "sensor_visible": true, "color": "#62BFCE"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://official-3796b.github.io/AERO-Addons-Field-SDK/schema/aerofield-v1.schema.json",
+  "title": "AERO Addons Field geometry, version 1",
+  "description": "A self-contained, declarative field geometry document. The offline SDK additionally enforces finite numbers, bounds, unique IDs, perimeter rules, and UTF-8 byte limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "season",
+    "width",
+    "height",
+    "source",
+    "approximation",
+    "elements",
+    "segments"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "season": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "width": {
+      "$ref": "#/$defs/fieldDimension"
+    },
+    "height": {
+      "$ref": "#/$defs/fieldDimension"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "Plain, author-supplied references or measurement provenance. Never loaded as a URL."
+    },
+    "approximation": {
+      "type": "boolean"
+    },
+    "metadata": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "$ref": "#/$defs/identifier"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          {
+            "type": "number",
+            "minimum": -1000000000.0,
+            "maximum": 1000000000.0
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    "elements": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "segments": {
+      "type": "array",
+      "maxItems": 1024,
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$"
+    },
+    "fieldDimension": {
+      "type": "number",
+      "exclusiveMinimum": 1,
+      "maximum": 2000
+    },
+    "extent": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 2000
+    },
+    "xy": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+    },
+    "z": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 144
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "y",
+        "width",
+        "length",
+        "rotation",
+        "kind",
+        "z_min",
+        "z_max",
+        "solid",
+        "sensor_visible"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "x": {
+          "$ref": "#/$defs/xy"
+        },
+        "y": {
+          "$ref": "#/$defs/xy"
+        },
+        "width": {
+          "$ref": "#/$defs/extent"
+        },
+        "length": {
+          "$ref": "#/$defs/extent"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "Clockwise degrees from +Y. Width along local X and length along local Y."
+        },
+        "kind": {
+          "$ref": "#/$defs/identifier"
+        },
+        "z_min": {
+          "$ref": "#/$defs/z"
+        },
+        "z_max": {
+          "$ref": "#/$defs/z"
+        },
+        "solid": {
+          "type": "boolean"
+        },
+        "sensor_visible": {
+          "type": "boolean"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "kind",
+        "z_min",
+        "z_max",
+        "solid",
+        "sensor_visible"
+      ],
+      "properties": {
+        "x1": {
+          "$ref": "#/$defs/xy"
+        },
+        "y1": {
+          "$ref": "#/$defs/xy"
+        },
+        "x2": {
+          "$ref": "#/$defs/xy"
+        },
+        "y2": {
+          "$ref": "#/$defs/xy"
+        },
+        "kind": {
+          "$ref": "#/$defs/identifier"
+        },
+        "z_min": {
+          "$ref": "#/$defs/z"
+        },
+        "z_max": {
+          "$ref": "#/$defs/z"
+        },
+        "solid": {
+          "type": "boolean"
+        },
+        "sensor_visible": {
+          "type": "boolean"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    }
+  }
+}
