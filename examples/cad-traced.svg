@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="622" viewBox="0 0 744 622">
+<rect width="100%" height="100%" fill="#10151e"/>
+<text x="52" y="30" fill="#e7f2fc" font-size="18" font-family="sans-serif">Synthetic CAD tracing lane</text>
+<rect x="52" y="76" width="640" height="480" fill="#293240" stroke="#cad4e0" stroke-width="2"/>
+<path d="M364 316h16m-8-8v16" stroke="#90a4b8" fill="none"/>
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAYAAABeUmTwAAACaklEQVR42u3UoRGAMBBFQRpCoZEMAoNH0hxFUAI9BaKjgru5Fefhv9kM1/0U57LeYAQHwHfjvIa87TjLtOxhr35/1O0j7w8AAAAAAAAAAAAAAAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAAAAAAAAAAAAAAAAYH8AALA/AADYHwAA7A8AAPYHAAD7AwCA/QEAwP4AAGB/AACwPwAA2B8AAOwPAAD2BwAA+wMAgP0BAMD+/QDqjziX5RoAXlAvaKb9AQAAAAAAAAAAAAAAAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAAAAAAAAAAAAAAAAAADsDwAA9gcAAPsDAID9AQDA/gAAYH8AALA/AADYHwAA7A8AAPYHAAD7AwCA/QEAwP4AAGB/AACwPwAA2B8AAOzfBaD+iHNZrgHgBfWCZtofAAAAAAAAAAAAAAAAAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAAAAAAAAAAAAAAAAMD+AABgfwAAsD8AANgfAADsDwAA9gcAAPsDAID9AQDA/gAAYH8AALA/AADYHwAA7A8AAPYHAAD7/wTgXMYDwKW+Fw64lq/peJZSAAAAAElFTkSuQmCC" x="52" y="76" width="640" height="480" preserveAspectRatio="none" opacity="0.8"/>
+<path d="M52 556L52 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M212 556L212 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M372 556L372 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M532 556L532 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M692 556L692 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 476L692 476" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 316L692 316" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 156L692 156" stroke="#91a1b2" opacity=".16" fill="none"/>
+<polygon points="281.63883,287.762 304.79192,156.4543 462.36117,184.238 439.20808,315.5457" fill="#4EB6D2" fill-opacity="0" stroke="#4EB6D2" stroke-width="1.2"><title>open-goal (obstacle)</title></polygon>
+<g transform="translate(372 236) rotate(10)"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAABkCAYAAABNcPQyAAABIklEQVR42u3YwQ1AQABFQS0pRicaUYkiFEYLexEe8xK3Pe1ENvnTsh+n77vf5BJ+Ajyv29DnfOs8YMAuFLDzgJ0H7Dxg5wE7DxiwC/oe8PD0pUe7fYt2xVHg4V9erwC+7Q12xYAFWIAFGDBgwIABAwas1wObKlvAtmjAtmhvMGDAAizAAizAgAEDBgxYRWBTZQvYFg3YFu0NBgxYgAVYgAUYMGDAgAGrCGyqbAHbogHbor3BgAELsAALsAADBgwYMGAVgU2VLWBbNGBbtDcYMGABFmABFmDAgAEDBqwisKmyBWyLBmyL9gYDBizAAizAAgwYMGDAgFUENlW2gG3RgG3R3mDAgAVYgAVYgAEDBgwYsIrApsoWsC0asC3aGww4D3wB9ucXKD49Gb8AAAAASUVORK5CYII=" x="-80" y="-66.66667" width="160" height="133.33333" preserveAspectRatio="none" opacity="1"/></g>
+<polygon points="281.63883,287.762 304.79192,156.4543 462.36117,184.238 439.20808,315.5457" fill="none" stroke="#4EB6D2" stroke-width="1.2"/>
+<polygon points="281.63883,287.762 304.79192,156.4543 320.54885,159.23267 297.39576,290.54037" fill="#4EB6D2" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: open-goal</title></polygon>
+<polygon points="423.45115,312.76733 446.60424,181.45963 462.36117,184.238 439.20808,315.5457" fill="#4EB6D2" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: open-goal</title></polygon>
+<polygon points="317.77048,174.98959 320.54885,159.23267 446.60424,181.45963 443.82587,197.21656" fill="#4EB6D2" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: open-goal</title></polygon>
+<text x="52" y="587" fill="#d7e1ed" font-size="13" font-family="sans-serif">96 × 72 in | +X right, +Y up | dashed = sensor-invisible</text>
+<text x="52" y="607" font-size="12" fill="#91a4b6" font-family="sans-serif">Approximation; verify measurements before use.</text>
+</svg>

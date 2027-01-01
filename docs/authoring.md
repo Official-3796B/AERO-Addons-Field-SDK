@@ -8,7 +8,7 @@ Gather the interior width and height of the actual field (inches), the season/ga
 
 Record objects independently: center (x,y), orientation, full dimensions (width,length) and vertical extent (bottom/top height above the floor). For a support that's only a rail, use a segment with two measured endpoints and a vertical range rather than painting a whole filled rectangle.
 
-Use reputable documentation, your own measured data or sources you may redistribute. If the data is not verified, mark `approximation:true` and explain the assumptions in source/metadata. Do not copy restricted CAD files or copyrighted drawings into the package. This SDK does not need original image assets.
+Use reputable documentation, your own measured data or sources you may redistribute. If the data is not verified, mark `approximation:true` and explain the assumptions in source/metadata. Do not copy restricted CAD files or copyrighted drawings into the package. Images are optional: see the [offline CAD drawing workflow](cad-authoring.md) to use your own calibrated field or object PNGs.
 
 ## 2. Work in the SIM coordinate system
 
@@ -86,6 +86,6 @@ Validator errors identify the object and bad property. Fix all errors; do not by
 python3 aerofield.py pack layout.json layout.aerofield.json
 ```
 
-The package contains the validated geometry only. No script, binary, private Depot record, password, background image or remote asset is required or supported. Use AERO Addons SIM's field import control to open this package. Start with simple forward and turn traces from an open part of the field, then compare collision/range behavior at known positions. If a range sensor should see over a low obstacle, check the sensor's mounting height against `z_max`. Test both positive and negative headings, including diagonal approaches.
+The package contains the validated geometry only. No script, private Depot record, password or remote asset is required or supported. Optional self-contained PNG art can be embedded with the SDK. Use AERO Addons SIM's field import control to open this package. Start with simple forward and turn traces from an open part of the field, then compare collision/range behavior at known positions. If a range sensor should see over a low obstacle, check the sensor's mounting height against `z_max`. Test both positive and negative headings, including diagonal approaches.
 
 Keep your source JSON, pack output, source measurements/provenance and a preview. For a revised layout change metadata revision and rerun validation. To share, deliver the package file; optionally include preview and provenance as **separate** files. If distributing a field built from official specs, identify it as an independent simulation approximation unless verified and approved.

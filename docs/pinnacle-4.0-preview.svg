@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="744" height="782" viewBox="0 0 744 782">
 <rect width="100%" height="100%" fill="#10151e"/>
-<text x="52" y="30" fill="#e7f2fc" font-size="18" font-family="sans-serif">RECF Achieve Pinnacle v4.0 (portable perimeter)</text>
+<text x="52" y="30" fill="#e7f2fc" font-size="18" font-family="sans-serif">RECF Achieve Pinnacle v4.0 (portable perimeter; loaded practice targets)</text>
 <rect x="52" y="76" width="640" height="640" fill="#293240" stroke="#cad4e0" stroke-width="2"/>
 <path d="M364 396h16m-8-8v16" stroke="#90a4b8" fill="none"/>
 <path d="M52 716L52 76" stroke="#91a1b2" opacity=".16" fill="none"/>
@@ -63,18 +63,38 @@
 <polygon points="378.88319,402.88319 365.11681,402.88319 365.11681,389.11681 378.88319,389.11681" fill="#E7C83C" fill-opacity=".20" stroke="#E7C83C" stroke-width="1.2" stroke-dasharray="4 3"><title>goal-center-start-pin (pin)</title></polygon>
 <g transform="translate(372 396) rotate(270) scale(13.76638 13.76638)" fill="#E7C83C" stroke="#E7C83C" stroke-width=".055">
 <ellipse rx=".44" ry=".46"/><ellipse rx=".22" ry=".24" fill="none"/></g>
-<polygon points="201.74359,716 201.74359,697.76638 222.25641,697.76638 222.25641,716" fill="#D44748" fill-opacity=".72" stroke="#D44748" stroke-width="1.2"><title>loader-red-north (loader)</title></polygon>
+<polygon points="201.74359,716 201.74359,697.76638 222.25641,697.76638 222.25641,716" fill="#D44748" fill-opacity=".20" stroke="#D44748" stroke-width="1.2" stroke-dasharray="4 3"><title>loader-red-north (loader)</title></polygon>
 <g transform="translate(212 706.88319) rotate(0) scale(20.51282 18.23362)" fill="#D44748" stroke="#DDE4EB" stroke-width=".055">
-<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/></g>
-<polygon points="521.74359,716 521.74359,697.76638 542.25641,697.76638 542.25641,716" fill="#D44748" fill-opacity=".72" stroke="#D44748" stroke-width="1.2"><title>loader-red-south (loader)</title></polygon>
+<path d="M-.44 .42V-.42H-.30V.28H.30V-.42H.44V.42Z"/><path d="M-.24 .35H.24" fill="none"/></g>
+<polygon points="204.79772,714.08547 204.79772,699.68091 219.20228,699.68091 219.20228,714.08547" fill="#969EA4" fill-opacity="0" stroke="#969EA4" stroke-width="1.2"><title>loader-red-north-practice-target (loader-target)</title></polygon>
+<g transform="translate(212 706.88319) rotate(0) scale(14.40456 14.40456)" fill="#969EA4" stroke="#D44748" stroke-width=".055">
+<ellipse rx=".46" ry=".46"/><ellipse rx=".34" ry=".34" fill="#D44748"/><ellipse rx=".17" ry=".17" fill="none"/></g>
+<polygon points="204.79772,714.08547 204.79772,699.68091 219.20228,699.68091 219.20228,714.08547" fill="none" stroke="#969EA4" stroke-width="1.2"/>
+<polygon points="204.79772,714.08547 204.79772,699.68091 219.20228,699.68091 219.20228,714.08547" fill="#969EA4" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: loader-red-north-practice-target</title></polygon>
+<polygon points="521.74359,716 521.74359,697.76638 542.25641,697.76638 542.25641,716" fill="#D44748" fill-opacity=".20" stroke="#D44748" stroke-width="1.2" stroke-dasharray="4 3"><title>loader-red-south (loader)</title></polygon>
 <g transform="translate(532 706.88319) rotate(0) scale(20.51282 18.23362)" fill="#D44748" stroke="#DDE4EB" stroke-width=".055">
-<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/></g>
-<polygon points="201.74359,94.23362 201.74359,76 222.25641,76 222.25641,94.23362" fill="#2784C2" fill-opacity=".72" stroke="#2784C2" stroke-width="1.2"><title>loader-blue-north (loader)</title></polygon>
-<g transform="translate(212 85.11681) rotate(0) scale(20.51282 18.23362)" fill="#2784C2" stroke="#DDE4EB" stroke-width=".055">
-<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/></g>
-<polygon points="521.74359,94.23362 521.74359,76 542.25641,76 542.25641,94.23362" fill="#2784C2" fill-opacity=".72" stroke="#2784C2" stroke-width="1.2"><title>loader-blue-south (loader)</title></polygon>
-<g transform="translate(532 85.11681) rotate(0) scale(20.51282 18.23362)" fill="#2784C2" stroke="#DDE4EB" stroke-width=".055">
-<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/></g>
+<path d="M-.44 .42V-.42H-.30V.28H.30V-.42H.44V.42Z"/><path d="M-.24 .35H.24" fill="none"/></g>
+<polygon points="524.79772,714.08547 524.79772,699.68091 539.20228,699.68091 539.20228,714.08547" fill="#969EA4" fill-opacity="0" stroke="#969EA4" stroke-width="1.2"><title>loader-red-south-practice-target (loader-target)</title></polygon>
+<g transform="translate(532 706.88319) rotate(0) scale(14.40456 14.40456)" fill="#969EA4" stroke="#D44748" stroke-width=".055">
+<ellipse rx=".46" ry=".46"/><ellipse rx=".34" ry=".34" fill="#D44748"/><ellipse rx=".17" ry=".17" fill="none"/></g>
+<polygon points="524.79772,714.08547 524.79772,699.68091 539.20228,699.68091 539.20228,714.08547" fill="none" stroke="#969EA4" stroke-width="1.2"/>
+<polygon points="524.79772,714.08547 524.79772,699.68091 539.20228,699.68091 539.20228,714.08547" fill="#969EA4" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: loader-red-south-practice-target</title></polygon>
+<polygon points="222.25641,76 222.25641,94.23362 201.74359,94.23362 201.74359,76" fill="#2784C2" fill-opacity=".20" stroke="#2784C2" stroke-width="1.2" stroke-dasharray="4 3"><title>loader-blue-north (loader)</title></polygon>
+<g transform="translate(212 85.11681) rotate(180) scale(20.51282 18.23362)" fill="#2784C2" stroke="#DDE4EB" stroke-width=".055">
+<path d="M-.44 .42V-.42H-.30V.28H.30V-.42H.44V.42Z"/><path d="M-.24 .35H.24" fill="none"/></g>
+<polygon points="219.20228,77.91453 219.20228,92.31909 204.79772,92.31909 204.79772,77.91453" fill="#969EA4" fill-opacity="0" stroke="#969EA4" stroke-width="1.2"><title>loader-blue-north-practice-target (loader-target)</title></polygon>
+<g transform="translate(212 85.11681) rotate(180) scale(14.40456 14.40456)" fill="#969EA4" stroke="#2784C2" stroke-width=".055">
+<ellipse rx=".46" ry=".46"/><ellipse rx=".34" ry=".34" fill="#2784C2"/><ellipse rx=".17" ry=".17" fill="none"/></g>
+<polygon points="219.20228,77.91453 219.20228,92.31909 204.79772,92.31909 204.79772,77.91453" fill="none" stroke="#969EA4" stroke-width="1.2"/>
+<polygon points="219.20228,77.91453 219.20228,92.31909 204.79772,92.31909 204.79772,77.91453" fill="#969EA4" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: loader-blue-north-practice-target</title></polygon>
+<polygon points="542.25641,76 542.25641,94.23362 521.74359,94.23362 521.74359,76" fill="#2784C2" fill-opacity=".20" stroke="#2784C2" stroke-width="1.2" stroke-dasharray="4 3"><title>loader-blue-south (loader)</title></polygon>
+<g transform="translate(532 85.11681) rotate(180) scale(20.51282 18.23362)" fill="#2784C2" stroke="#DDE4EB" stroke-width=".055">
+<path d="M-.44 .42V-.42H-.30V.28H.30V-.42H.44V.42Z"/><path d="M-.24 .35H.24" fill="none"/></g>
+<polygon points="539.20228,77.91453 539.20228,92.31909 524.79772,92.31909 524.79772,77.91453" fill="#969EA4" fill-opacity="0" stroke="#969EA4" stroke-width="1.2"><title>loader-blue-south-practice-target (loader-target)</title></polygon>
+<g transform="translate(532 85.11681) rotate(180) scale(14.40456 14.40456)" fill="#969EA4" stroke="#2784C2" stroke-width=".055">
+<ellipse rx=".46" ry=".46"/><ellipse rx=".34" ry=".34" fill="#2784C2"/><ellipse rx=".17" ry=".17" fill="none"/></g>
+<polygon points="539.20228,77.91453 539.20228,92.31909 524.79772,92.31909 524.79772,77.91453" fill="none" stroke="#969EA4" stroke-width="1.2"/>
+<polygon points="539.20228,77.91453 539.20228,92.31909 524.79772,92.31909 524.79772,77.91453" fill="#969EA4" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"><title>Hitbox: loader-blue-south-practice-target</title></polygon>
 <polygon points="58.83761,668.59259 52,668.59259 52,550.07407 58.83761,550.07407" fill="#E7C83C" fill-opacity=".72" stroke="#E7C83C" stroke-width="1.2"><title>roller-red (roller)</title></polygon>
 <g transform="translate(55.4188 609.33333) rotate(270) scale(118.51852 6.83761)" fill="#E7C83C" stroke="#59636A" stroke-width=".055">
 <rect x="-.42" y="-.34" width=".84" height=".68" rx=".16"/><path d="M-.26 -.23V.23M0 -.23V.23M.26 -.23V.23" fill="none"/></g>

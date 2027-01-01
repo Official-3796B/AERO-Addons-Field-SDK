@@ -1,6 +1,6 @@
 # Geometry and format reference: schema version 1
 
-Package filename: `<name>.aerofield.json`. Encoding: UTF-8. Maximum assembled package: 2 MiB. No extension/plugin code, embedded image, archive, path or URL to download. Source/provenance strings are data only. The package is an ordinary JSON object; the schema is `schema/aerofield-v1.schema.json`. Validate with the offline SDK even when a generic JSON Schema validator succeeds.
+Package filename: `<name>.aerofield.json`. Encoding: UTF-8. Maximum assembled package: 2 MiB. No extension/plugin code, archive, filesystem path or URL to download. Optional embedded PNG artwork is strictly bounded declarative data. Source/provenance strings are data only. The package is an ordinary JSON object; the schema is `schema/aerofield-v1.schema.json`. Validate with the offline SDK even when a generic JSON Schema validator succeeds.
 
 ## Top level
 
@@ -15,6 +15,7 @@ Package filename: `<name>.aerofield.json`. Encoding: UTF-8. Maximum assembled pa
 | `approximation` | boolean | `true` whenever the field geometry is approximate or unverified. |
 | `elements` | array, 0–512 | Filled oriented rectangular bounding boxes. |
 | `segments` | array, 0–1024 | Straight-line structural supports/walls. |
+| `artwork` | optional object | Full-field image, fitted to interior width/height, presentation only. |
 | `metadata` | optional object, ≤32 values | Descriptive notes, revision/date, author, etc. Flat scalar values (printable strings ≤512 chars, finite numbers within ±1e9, booleans). |
 
 Unknown fields are rejected. IDs, kinds and metadata keys are 1–64 ASCII characters matching `[A-Za-z0-9_][A-Za-z0-9_.-]*`. Text requires printable characters and no surrounding whitespace. Numbers cannot be NaN, infinity, strings or booleans. Duplicate JSON object keys are invalid.
@@ -37,6 +38,14 @@ All properties required unless marked optional:
 | `color` | Optional sRGB `#RRGGBB` string; presentation only. |
 | `physics` | Optional closed object. No property means the existing fixed/decorative behavior. See below. |
 | `appearance` | Optional closed object: required `shape` (`box`, `pin`, `cup`, `goal`, or `roller`) plus optional `accent_color` in `#RRGGBB`. Uses the element's footprint, rotation and base `color` for top-view art only. |
+| `artwork` | Optional PNG fitted to the entire parent envelope; image top follows local +Y and rotates with parent. |
+| `hitboxes` | Optional 1–16 static, local oriented rectangles. Replaces the default envelope for collisions and rays; inherits parent's height and flags. |
+
+### Artwork and child geometry
+
+An artwork record contains exactly required `png_base64` (canonical RFC 4648 base64 of an ordinary PNG) and optional `opacity` (0–1 inclusive, default 1). It may describe the entire field or an element. Per image: 768 KiB decoded maximum, 1–2048 pixels per axis. Across one field: maximum 32 images, 16,777,216 aggregate pixels and 2 MiB packaged JSON. Structural PNG checks include signature, IHDR, legal format, chunks, CRC, contiguous image data and terminal IEND. Only IHDR, PLTE, IDAT, IEND, tRNS, sRGB, gAMA, cHRM and pHYs chunks are admitted, with bounded ancillary lengths. Animated PNG, unknown chunks and compressed metadata are unsupported. Raster decoding is a separate, failable renderer operation. No references, URI fields, scripts or image-driven collision. The CLI `embed-png` accepts local regular PNG files.
+
+Each `hitboxes` entry contains exactly `x`, `y`, `width`, `length`, and `rotation`. Positions/angle are local to the parent center (same +Y clockwise convention), with all corners within its bounds; full positive extents in inches. Child world heading is parent heading plus local heading. Static children cannot change height/flags independently of their parent; use separate elements for those. At least one of `solid` and `sensor_visible` must be true. Dynamic elements cannot carry child hitboxes. The sum of active rectangles across the field cannot exceed 512; a normal active element counts as one and a compound counts all its children. See [the CAD tracing guide](cad-authoring.md) for examples and the drawing tool.
 
 ### Physics descriptor
 
@@ -49,7 +58,7 @@ When included, **all four keys** are required. They belong on an element, never 
 | `friction` | dimensionless 0–1 inclusive | Floor drag (sliding and angular resistance), not a replacement for a rubber contact-material model; tune by comparing travel after release. |
 | `restitution` | dimensionless 0–1 inclusive | Normal rebound against a fixture. A pair of movable bodies uses the smaller coefficient. This is not a motor gain. |
 
-Maximum 64 dynamic elements across the package. Independent of body type, rays use the `sensor_visible` and `z_min`/`z_max` flags; art is not sensor geometry. Old fields without either descriptor retain the previous behavior. Older strict readers reject the new keys; if you ship a legacy version, publish it separately and label any lost behavior.
+Maximum 64 dynamic elements across the package. Independent of body type, rays use the `sensor_visible` and `z_min`/`z_max` flags; art is not sensor geometry. Static hitboxes replace their parent collision/ray footprint. Old fields without either descriptor retain the previous behavior. Older strict readers reject the new keys; if you ship a legacy version, publish it separately and label any lost behavior.
 
 At rotation θ, transform local point (u,v) to field coordinates:
 

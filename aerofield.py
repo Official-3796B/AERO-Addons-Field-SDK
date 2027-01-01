@@ -4,18 +4,28 @@ Python 3.9+, standard library only. Import as a module or run as a script.
 No networking, source execution, archive extraction or external asset loading.
 """
 import argparse
+import base64
+import binascii
 import html
 import json
 import math
 from pathlib import Path
 import re
 import sys
+import struct
+import zlib
 from typing import Any
 
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ELEMENTS = 512
 MAX_SEGMENTS = 1024
 MAX_DYNAMIC = 64
+MAX_HITBOXES = 512
+MAX_ART_BYTES = 768 * 1024
+MAX_ART_DIM = 2048
+MAX_ART_ASSETS = 32
+MAX_ART_PIXELS = 16_777_216
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 EPS = 1e-6
 IDENT = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}\Z")
 COLOR = re.compile(r"#[0-9A-Fa-f]{6}\Z")
@@ -141,6 +151,111 @@ def _model(box, where):
                     prefix + ".accent_color", "expected #RRGGBB")
 
 
+def _png(raw, where):
+    """Bounded PNG signature, header and chunk validation without raster execution."""
+    require(33 <= len(raw) <= MAX_ART_BYTES and raw[:8] == PNG_SIGNATURE,
+            where, "expected a PNG of at most 768 KiB")
+    require(raw[8:16] == b"\x00\x00\x00\x0dIHDR", where, "missing PNG IHDR")
+    w, h, depth, color, compression, filter_m, interlace = struct.unpack(">IIBBBBB", raw[16:29])
+    require(1 <= w <= MAX_ART_DIM and 1 <= h <= MAX_ART_DIM,
+            where, "PNG dimensions must be 1–2048 pixels on each axis")
+    depths = {0: (1,2,4,8,16), 2: (8,16), 3: (1,2,4,8), 4:(8,16), 6:(8,16)}
+    require(depth in depths.get(color, ()) and compression == filter_m == 0 and interlace in (0,1),
+            where, "invalid PNG header")
+    i = 8
+    idat = False
+    in_idat = finished_idat = False
+    while i + 12 <= len(raw):
+        n = int.from_bytes(raw[i:i+4], "big")
+        end = i + 12 + n
+        require(end <= len(raw), where, "truncated PNG chunk")
+        kind = raw[i+4:i+8]
+        require(all(65 <= x <= 90 or 97 <= x <= 122 for x in kind),
+                where, "invalid PNG chunk name")
+        require(kind != b"IHDR" or i == 8, where, "duplicate PNG header")
+        require(kind in (b"IHDR", b"PLTE", b"IDAT", b"IEND", b"tRNS", b"sRGB", b"gAMA", b"cHRM", b"pHYs"),
+                where, "unsupported PNG chunk; export a non-animated, metadata-free PNG")
+        chunk_sizes = {b"tRNS": (1,256), b"sRGB": (1,1), b"gAMA": (4,4),
+                       b"cHRM": (32,32), b"pHYs": (9,9)}
+        if kind in chunk_sizes:
+            lo, hi = chunk_sizes[kind]
+            require(lo <= n <= hi, where, "invalid PNG ancillary chunk size")
+        if kind == b"PLTE":
+            require(3 <= n <= 768 and n % 3 == 0, where, "invalid PNG palette size")
+        crc = int.from_bytes(raw[end-4:end], "big")
+        require(zlib.crc32(raw[i+4:end-4]) == crc, where, "invalid PNG chunk checksum")
+        if kind == b"IDAT":
+            require(not finished_idat, where, "noncontiguous PNG image data")
+            in_idat = True
+            idat = idat or bool(n)
+        elif in_idat:
+            finished_idat = True
+        if kind == b"IEND":
+            require(n == 0 and end == len(raw) and idat, where, "invalid PNG ending")
+            return w, h
+        i = end
+    require(False, where, "missing PNG ending")
+
+
+def _artwork(art, where):
+    _object(art, {"png_base64"}, {"opacity"}, where)
+    data = art["png_base64"]
+    require(isinstance(data, str) and 44 <= len(data) <= (MAX_ART_BYTES+2)//3*4,
+            where + ".png_base64", "expected canonical PNG base64 within 768 KiB decoded")
+    try:
+        raw = base64.b64decode(data, validate=True)
+    except (ValueError, binascii.Error):
+        raise FieldError(where + ".png_base64: invalid base64") from None
+    require(base64.b64encode(raw).decode("ascii") == data, where + ".png_base64", "noncanonical base64")
+    dims = _png(raw, where + ".png_base64")
+    if "opacity" in art:
+        _number(art["opacity"], 0, 1, where + ".opacity")
+    return dims[0]*dims[1]
+
+
+def artwork_from_png(path, opacity=None):
+    """Create a value suitable for the field or an element, without fetching any asset."""
+    p = Path(path)
+    require(p.is_file() and not p.is_symlink(), "image", "expected a regular PNG file")
+    with p.open("rb") as f:
+        raw = f.read(MAX_ART_BYTES+1)
+    _png(raw, "image")
+    result = {"png_base64": base64.b64encode(raw).decode("ascii")}
+    if opacity is not None:
+        _number(opacity, 0, 1, "image.opacity")
+        result["opacity"] = opacity
+    return result
+
+
+def world_hitbox(parent, child):
+    """Convert static hitbox-local center and heading into field coordinates."""
+    a = math.radians(parent["rotation"])
+    c, s = math.cos(a), math.sin(a)
+    x, y = child["x"], child["y"]
+    return dict(child, x=parent["x"] + x*c + y*s, y=parent["y"] - x*s + y*c,
+                rotation=(parent["rotation"] + child["rotation"]) % 360)
+
+
+def _hitboxes(parent, where):
+    boxes = parent["hitboxes"]
+    require(parent["solid"] or parent["sensor_visible"], where, "hitboxes require at least one active simulation flag")
+    require(parent.get("physics", {}).get("body") != "dynamic", where,
+            "dynamic objects cannot use compound hitboxes")
+    require(isinstance(boxes, list) and 1 <= len(boxes) <= 16, where,
+            "expected 1–16 local rectangles")
+    for i, b in enumerate(boxes):
+        at = f"{where}[{i}]"
+        _object(b, {"x", "y", "width", "length", "rotation"}, set(), at)
+        _number(b["x"], -parent["width"]/2, parent["width"]/2, at+".x")
+        _number(b["y"], -parent["length"]/2, parent["length"]/2, at+".y")
+        _number(b["width"], 0, 2000, at+".width", strict_lo=True)
+        _number(b["length"], 0, 2000, at+".length", strict_lo=True)
+        _number(b["rotation"], -360, 360, at+".rotation")
+        require(all(abs(x) <= parent["width"]/2 + EPS and abs(y) <= parent["length"]/2 + EPS
+                    for x, y in corners(b)), at, "rotated hitbox extends outside the parent envelope")
+    return len(boxes)
+
+
 def corners(box):
     """Rectangle corners in clockwise local order; rotation clockwise from +Y.
 
@@ -155,7 +270,11 @@ def corners(box):
 
 def validate(field: Any) -> dict:
     """Validate and return the input object (never invoke or load its contents)."""
-    _object(field, ROOT, {"metadata"}, "field")
+    _object(field, ROOT, {"metadata", "artwork"}, "field")
+    art_count = art_pixels = 0
+    if "artwork" in field:
+        art_count = 1
+        art_pixels = _artwork(field["artwork"], "field.artwork")
     require(type(field["schema_version"]) is int and field["schema_version"] == 1,
             "field.schema_version", "expected 1")
     for key, length in (("name", 128), ("season", 64), ("source", 512)):
@@ -181,9 +300,15 @@ def validate(field: Any) -> dict:
 
     ids = set()
     dynamic_count = 0
+    hitbox_count = 0
     for i, b in enumerate(field["elements"]):
         where = f"field.elements[{i}]"
-        _object(b, BOX, {"color", "appearance", "physics"}, where)
+        _object(b, BOX, {"color", "appearance", "physics", "hitboxes", "artwork"}, where)
+        if "artwork" in b:
+            art_count += 1
+            art_pixels += _artwork(b["artwork"], where+".artwork")
+            require(art_count <= MAX_ART_ASSETS and art_pixels <= MAX_ART_PIXELS,
+                    where+".artwork", "maximum 32 PNG assets and 16,777,216 aggregate pixels")
         _ident(b["id"], where + ".id")
         require(b["id"].casefold() not in ids, where + ".id", "duplicate ID (case-insensitive)")
         ids.add(b["id"].casefold())
@@ -199,6 +324,11 @@ def validate(field: Any) -> dict:
         _number(b["rotation"], -360, 360, where + ".rotation")
         require(all(abs(x) <= width/2 + EPS and abs(y) <= height/2 + EPS for x, y in corners(b)),
                 where, "rotated footprint extends outside the field")
+        if "hitboxes" in b:
+            hitbox_count += _hitboxes(b, where+".hitboxes")
+        elif b["solid"] or b["sensor_visible"]:
+            hitbox_count += 1
+        require(hitbox_count <= MAX_HITBOXES, where+".hitboxes", "maximum 512 active rectangles per field")
     seen_segments = set()
     for i, s in enumerate(field["segments"]):
         where = f"field.segments[{i}]"
@@ -217,6 +347,13 @@ def validate(field: Any) -> dict:
         key = (edge, s["z_min"], s["z_max"])
         require(key not in seen_segments, where, "duplicate segment/elevation")
         seen_segments.add(key)
+    # Direct calls must enforce the same aggregate size as file input and pack.
+    try:
+        size = len(json.dumps(field, indent=2, ensure_ascii=False, sort_keys=True,
+                              allow_nan=False).encode("utf-8")) + 1
+    except (ValueError, TypeError, UnicodeError, RecursionError, OverflowError):
+        raise FieldError("field: invalid JSON data") from None
+    require(size <= MAX_BYTES, "field", "packed JSON exceeds 2 MiB")
     return field
 
 
@@ -252,6 +389,9 @@ def preview(field: dict) -> str:
         f'<rect x="{fmt(left)}" y="{fmt(top)}" width="{fmt(w*scale)}" height="{fmt(h*scale)}" fill="#293240" stroke="#cad4e0" stroke-width="2"/>',
         f'<path d="M{fmt(center_x-8)} {fmt(center_y)}h16m-8-8v16" stroke="#90a4b8" fill="none"/>',
     ]
+    if "artwork" in field:
+        art = field["artwork"]
+        out.append(f'<image href="data:image/png;base64,{art["png_base64"]}" x="{fmt(left)}" y="{fmt(top)}" width="{fmt(w*scale)}" height="{fmt(h*scale)}" preserveAspectRatio="none" opacity="{fmt(art.get("opacity", 1))}"/>')
     # Guide grid: 24 inches when suitable; adaptive spacing limits display clutter.
     pitch = field.get("metadata", {}).get("tile_pitch_in")
     step = pitch if type(pitch) in (int, float) and 0.25 <= pitch <= 2000 else 24
@@ -267,10 +407,15 @@ def preview(field: dict) -> str:
     for b in field["elements"]:
         color=paint(b)
         dash=' stroke-dasharray="4 3"' if not b["sensor_visible"] else ""
-        opacity=".72" if b["solid"] else ".20"
+        opacity="0" if "hitboxes" in b else ".72" if b["solid"] else ".20"
         out.append(f'<polygon points="{pts(corners(b))}" fill="{color}" fill-opacity="{opacity}" stroke="{color}" stroke-width="1.2"{dash}><title>{title(b["id"])} ({title(b["kind"])})</title></polygon>')
         # The dashed/solid collision envelope remains visible around the artwork.
-        if "appearance" in b:
+        if "artwork" in b:
+            art = b["artwork"]
+            x, y = xy(b["x"], b["y"])
+            ww, hh = b["width"]*scale, b["length"]*scale
+            out.append(f'<g transform="translate({fmt(x)} {fmt(y)}) rotate({fmt(b["rotation"])})"><image href="data:image/png;base64,{art["png_base64"]}" x="{fmt(-ww/2)}" y="{fmt(-hh/2)}" width="{fmt(ww)}" height="{fmt(hh)}" preserveAspectRatio="none" opacity="{fmt(art.get("opacity", 1))}"/></g>')
+        elif "appearance" in b:
             art = b["appearance"]
             accent = art.get("accent_color", "#DCEAF4")
             x, y = xy(b["x"], b["y"])
@@ -287,7 +432,16 @@ def preview(field: dict) -> str:
                 # A lying two-tone piece: +local Y points up in the zero-angle SVG.
                 shapes["pin"] = (f'<rect x="-.38" y="-.45" width=".76" height=".9" rx=".18"/>'
                                  f'<path d="M-.38 0V-.27Q-.38 -.45 -.2 -.45H.2Q.38 -.45 .38 -.27V0Z" fill="{accent}"/>')
+            if b["kind"] == "loader-target" and art["shape"] == "cup":
+                shapes["cup"] = (f'<ellipse rx=".46" ry=".46"/><ellipse rx=".34" ry=".34" fill="{accent}"/>'
+                                 '<ellipse rx=".17" ry=".17" fill="none"/>')
+            if b["kind"] == "loader":
+                shapes["box"] = '<path d="M-.44 .42V-.42H-.30V.28H.30V-.42H.44V.42Z"/><path d="M-.24 .35H.24" fill="none"/>'
             out.append(shapes[art["shape"]] + "</g>")
+        if "artwork" in b or "hitboxes" in b:
+            out.append(f'<polygon points="{pts(corners(b))}" fill="none" stroke="{color}" stroke-width="1.2"{dash}/>')
+        for child in b.get("hitboxes", []):
+            out.append(f'<polygon points="{pts(corners(world_hitbox(b,child)))}" fill="{color}" fill-opacity=".18" stroke="#f7bb69" stroke-width="1.2"{dash}><title>Hitbox: {title(b["id"])}</title></polygon>')
     for s in field["segments"]:
         a,b=xy(s["x1"],s["y1"]); c,d=xy(s["x2"],s["y2"]); color=paint(s)
         dash=' stroke-dasharray="5 4"' if not s["sensor_visible"] else ""
@@ -321,11 +475,25 @@ def main(argv=None):
                            ("preview","generate a static SVG top-view")):
         s=sp.add_parser(cmd,help=help_text);s.add_argument("source");s.add_argument("output")
         s.add_argument("--force",action="store_true",help="replace an existing regular output file")
+    e=sp.add_parser("embed-png",help="embed a local PNG as field or element artwork")
+    e.add_argument("source");e.add_argument("image");e.add_argument("output")
+    e.add_argument("--element",help="exact element ID; omit for whole-field background")
+    e.add_argument("--opacity",type=float,default=None)
+    e.add_argument("--force",action="store_true",help="replace an existing regular output file")
     a=p.parse_args(argv)
     try:
         field=load(a.source)
         if a.cmd=="validate":
             print(f"Valid schema 1 field: {len(field['elements'])} elements, {len(field['segments'])} segments.")
+        elif a.cmd=="embed-png":
+            require(a.output.endswith(".aerofield.json"),"output","filename must end in .aerofield.json")
+            target = field
+            if a.element is not None:
+                target = next((b for b in field["elements"] if b["id"] == a.element), None)
+                require(target is not None, "element", "unknown element ID")
+            target["artwork"] = artwork_from_png(a.image, a.opacity)
+            _write(a.output,pack(field),a.force)
+            print("Field package with local PNG written.")
         elif a.cmd=="pack":
             require(a.output.endswith(".aerofield.json"),"output","filename must end in .aerofield.json")
             _write(a.output,pack(field),a.force)

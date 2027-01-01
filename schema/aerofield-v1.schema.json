@@ -104,6 +104,9 @@
       "items": {
         "$ref": "#/$defs/segment"
       }
+    },
+    "artwork": {
+      "$ref": "#/$defs/artwork"
     }
   },
   "$defs": {
@@ -196,6 +199,17 @@
         },
         "appearance": {
           "$ref": "#/$defs/appearance"
+        },
+        "artwork": {
+          "$ref": "#/$defs/artwork"
+        },
+        "hitboxes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/hitbox"
+          }
         }
       },
       "allOf": [
@@ -219,7 +233,37 @@
               "solid": {
                 "const": true
               }
+            },
+            "not": {
+              "required": [
+                "hitboxes"
+              ]
             }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "hitboxes"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "solid": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "sensor_visible": {
+                    "const": true
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -324,6 +368,57 @@
         },
         "accent_color": {
           "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "artwork": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "png_base64"
+      ],
+      "description": "Local, canonical base64-encoded PNG (max 768 KiB decoded, max 2048 px per axis); offline validator checks PNG header and structure. No URLs.",
+      "properties": {
+        "png_base64": {
+          "type": "string",
+          "minLength": 44,
+          "maxLength": 1048576,
+          "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "hitbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "length",
+        "rotation"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/xy"
+        },
+        "y": {
+          "$ref": "#/$defs/xy"
+        },
+        "width": {
+          "$ref": "#/$defs/extent"
+        },
+        "length": {
+          "$ref": "#/$defs/extent"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
         }
       }
     }

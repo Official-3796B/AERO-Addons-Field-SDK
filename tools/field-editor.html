@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AERO Field Studio · Offline authoring</title>
+<style>
+:root{color-scheme:dark;--bg:#101922;--panel:#172430;--line:#34495b;--muted:#aac0ce;--text:#edf7fc;--accent:#60c5dc;--highlight:#f5c16b;font:14px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:21px;margin:0}header p{color:var(--muted);margin:2px 0 0;font-size:12px}.pill{border:1px solid var(--line);padding:6px 11px;border-radius:20px;color:var(--accent);white-space:nowrap}main{display:grid;grid-template-columns:minmax(220px,300px) minmax(320px,1fr) minmax(255px,300px);gap:12px;padding:12px;min-height:calc(100vh - 84px)}section,aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}h2{font-size:14px;color:var(--accent);margin:4px 0 12px}h3{font-size:12px;color:var(--muted);margin:14px 0 8px}label{display:block;margin:4px 0 8px;color:var(--muted);font-size:11px}input:not([type=checkbox]),select,button{width:100%;color:var(--text);background:#101b25;border:1px solid var(--line);border-radius:5px;font:13px system-ui;padding:7px}input[type=color]{height:35px;padding:3px}button{cursor:pointer;margin:3px 0;white-space:normal;font-weight:600}button:hover,button[aria-pressed=true]{border-color:var(--accent);background:#224452}button:disabled{opacity:.35;cursor:not-allowed}button.primary{background:#2e8498;color:#fff;border:0;padding:12px;font-size:14px}button.danger{color:#f7b0a7}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.toolbar button{width:auto;flex:1;padding:8px 10px}.toolbar>button[aria-pressed=true]{background:#24586a}.view{display:flex;flex-direction:column;gap:10px;align-items:stretch}canvas{width:100%;height:min(64vh,690px);min-height:250px;background:#0e1720;border-radius:8px;touch-action:none;border:1px solid var(--line)}small,.caption{color:var(--muted);font-size:12px}.caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px}.key{color:var(--highlight)}#status{padding:9px;color:#bdebe2;min-height:36px;border-left:2px solid #4fae9c;background:#122832;font-size:12px}#status.bad{color:#ffd0c6;border-left-color:#ee8c74;background:#302526}#objects,#hitboxes{max-height:112px;overflow:auto}#objects button,#hitboxes button{text-align:left;margin:2px 0;font-weight:500}#objects button.active,#hitboxes button.active{color:#ffcf80;border-color:#eeb858}.check{display:flex;gap:8px;align-items:center}.hidden,[hidden]{display:none!important}.divider{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}#artOp,#objOp{accent-color:var(--accent)}@media(max-width:1000px){main{grid-template-columns:minmax(200px,260px) 1fr}aside{grid-column:1/-1}#inspector{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}}@media(max-width:600px){main{grid-template-columns:1fr}aside{grid-column:auto}header{flex-wrap:wrap;padding:12px}.view{grid-row:1}canvas{height:380px}}
+</style>
+</head>
+<body>
+<header><div><h1>AERO Field Studio</h1><p>Trace a calibrated top-down field · author local artwork and collision shapes</p></div><span class="pill">OFFLINE · schema 1</span></header>
+<main>
+<section><h2>01 · Field setup</h2>
+<label>Field name<input id="name" maxlength="128" value="My practice field"></label>
+<label>Season / category<input id="season" maxlength="64" value="Practice"></label>
+<div class="row"><label>Interior width (in)<input type="number" id="fw" min="1.01" max="2000" step=".01" value="96"></label><label>Interior length (in)<input type="number" id="fh" min="1.01" max="2000" step=".01" value="72"></label></div>
+<label>Source / measurements<input id="source" maxlength="512" value="Author-traced practice field; verify physical dimensions."></label>
+<p class="caption">Orthographic PNG must be cropped to the inside field perimeter. Its top corresponds to +Y.</p>
+<button id="loadArt">Choose field PNG…</button><input type="file" id="artFile" accept=".png,image/png" hidden>
+<label>Field artwork opacity<input type="range" id="artOp" min="0" max="1" step=".05" value=".85"></label>
+<button id="removeArt" disabled>Remove background</button>
+<h2 class="divider">02 · Objects</h2>
+<div id="objects"></div>
+<p class="caption">Click an object then edit dimensions, orientation, flags and child hitboxes at right.</p>
+<button id="deleteObject" class="danger" disabled>Delete selected object</button>
+<div class="divider"><button class="primary" id="export">Save .aerofield.json</button>
+<small>Output is self-contained. Run the SDK validator before importing into SIM.</small></div>
+</section>
+<section class="view"><h2>Field canvas <span id="count" class="pill"></span></h2>
+<div class="toolbar"><button id="select" aria-pressed="false">Select / move</button><button id="draw" aria-pressed="true">Draw object</button><button id="drawHit" aria-pressed="false" disabled>Draw child hitbox</button></div>
+<canvas id="canvas" aria-label="Top-down calibrated field drawing area"></canvas>
+<div class="caption"><span><span class="key">Amber</span> selected collision child · cyan parent outline</span><span id="coords">x — / y —</span></div>
+<p class="caption">Drag a rectangle or select/move an object. Use the inspector for exact measurements and rotated rectangles. Draw child hitboxes inside the parent's local axes.</p>
+<div id="status" role="status" aria-live="polite">Draw your first object or load a cropped PNG.</div>
+</section>
+<aside><h2>03 · Object inspector</h2><p id="empty" class="caption">Select a rectangle to edit.</p>
+<div id="inspector" hidden>
+<div><div class="row"><label>Identifier<input id="objId" maxlength="64"></label><label>Kind<input id="objKind" maxlength="64"></label></div>
+<div class="row"><label>Center X (in)<input id="ox" type="number" step=".01"></label><label>Center Y (in)<input id="oy" type="number" step=".01"></label><label>Width local X (in)<input id="ow" type="number" step=".01"></label><label>Length local Y (in)<input id="oh" type="number" step=".01"></label><label>Heading (° CW)<input id="or" type="number" min="-360" max="360" step="1"></label><label>Color<input type="color" id="color"></label><label>Bottom Z (in)<input id="z0" type="number" min="0" max="144" step=".01"></label><label>Top Z (in)<input id="z1" type="number" min="0" max="144" step=".01"></label></div>
+<label class="check"><input id="solid" type="checkbox"> Blocks chassis</label><label class="check"><input id="visible" type="checkbox"> Visible to distance sensors</label><label>Body<select id="body"><option value="static">Static</option><option value="dynamic">Movable (single rectangle)</option></select></label>
+<div id="material" hidden><div class="row"><label>Mass (lb)<input type="number" id="mass" step=".01" min=".001" max="10000"></label><label>Friction<input type="number" id="friction" min="0" max="1" step=".01"></label><label>Restitution<input type="number" id="restitution" min="0" max="1" step=".01"></label></div></div></div>
+<div><h3>Object art</h3><button id="loadObjArt">Choose local PNG…</button><input type="file" id="objArtFile" accept=".png,image/png" hidden><label>Opacity<input id="objOp" type="range" min="0" max="1" step=".05" value="1"></label><button id="removeObjArt">Remove object image</button></div>
+<div><h3>Static compound hitboxes</h3><div id="hitboxes"></div><button id="addHit">Draw child hitbox</button><small>When boxes exist, only those rectangles affect collision and rays; inherited height/flags; 1–16 per object.</small><div id="hitEditor" hidden><div class="row"><label>Local X (in)<input id="hx" type="number" step=".01"></label><label>Local Y (in)<input id="hy" type="number" step=".01"></label><label>Width (in)<input id="hw" type="number" step=".01"></label><label>Length (in)<input id="hh" type="number" step=".01"></label><label>Local angle (°)<input id="hr" type="number" step="1"></label></div><button id="deleteHit" class="danger">Delete child</button></div></div>
+</div></aside>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), C=$("canvas"), ctx=C.getContext("2d"), MAX=2*1024*1024, PNGMAX=768*1024, EPS=1e-6;
+let fieldArt=null, items=[], selected=-1, child=-1, mode="draw", drag=null, proj, serial=1;
+const value=id=>$(id).valueAsNumber;
+function field(){return {schema_version:1,name:$("name").value.trim(),season:$("season").value.trim(),source:$("source").value.trim(),width:value("fw"),height:value("fh"),approximation:true,elements:items,segments:[],...(fieldArt?{artwork:fieldArt.data}:{})}}
+const between=(n,a,b)=>typeof n==="number"&&Number.isFinite(n)&&n>=a&&n<=b;
+const positive=(n,b=2000)=>between(n,0,b)&&n>0;
+const sane=s=>/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(s);
+const textOK=(s,max)=>{const chars=[...s];return chars.length>0&&chars.length<=max&&chars.every(c=>c===" "||!/^[\p{C}\p{Z}]$/u.test(c))};
+const round=n=>Math.round(n*10000)/10000;
+const rad=n=>n*Math.PI/180;
+function world(p,x,y){const a=rad(p.rotation),c=Math.cos(a),s=Math.sin(a);return [p.x+x*c+y*s,p.y-x*s+y*c]}
+function local(p,x,y){const a=rad(p.rotation),c=Math.cos(a),s=Math.sin(a),dx=x-p.x,dy=y-p.y;return [dx*c-dy*s,dx*s+dy*c]}
+function rectCorners(o){return [[-o.width/2,-o.length/2],[-o.width/2,o.length/2],[o.width/2,o.length/2],[o.width/2,-o.length/2]].map(([x,y])=>world(o,x,y))}
+function hitWorld(o,b){const [x,y]=world(o,b.x,b.y);return {...b,x,y,rotation:o.rotation+b.rotation}}
+function inside(o,w,h){return rectCorners(o).every(([x,y])=>Math.abs(x)<=w/2+EPS&&Math.abs(y)<=h/2+EPS)}
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?(c>>>1)^0xedb88320:c>>>1;return c>>>0});
+function crc(u,start,end){let c=0xffffffff;for(let j=start;j<end;j++)c=(c>>>8)^crcTable[(c^u[j])&255];return (c^0xffffffff)>>>0}
+function readPNG(u){
+  if(u.length<33||u.length>PNGMAX||![137,80,78,71,13,10,26,10].every((b,i)=>u[i]===b))throw Error("Choose a PNG no larger than 768 KiB.");
+  const v=new DataView(u.buffer,u.byteOffset,u.byteLength),n=(i)=>v.getUint32(i),kind=i=>String.fromCharCode(...u.subarray(i+4,i+8));
+  const w=n(16),h=n(20),valid={0:[1,2,4,8,16],2:[8,16],3:[1,2,4,8],4:[8,16],6:[8,16]};
+  if(n(8)!==13||kind(8)!=="IHDR"||!between(w,1,2048)||!between(h,1,2048)||!(valid[u[25]]||[]).includes(u[24])||u[26]||u[27]||u[28]>1)throw Error("Invalid PNG header or dimensions (maximum 2048 × 2048).");
+  let idat=false,inIDAT=false,finishedIDAT=false;
+  for(let i=8;i+12<=u.length;){
+    const k=kind(i),l=n(i),end=i+12+l;
+    if(end>u.length||!/^[A-Za-z]{4}$/.test(k)||k==="IHDR"&&i!==8||!["IHDR","PLTE","IDAT","IEND","tRNS","sRGB","gAMA","cHRM","pHYs"].includes(k)||crc(u,i+4,end-4)!==n(end-4))throw Error("Invalid or unsupported PNG chunk; export metadata-free, non-animated PNG.");
+    const sizes={tRNS:[1,256],sRGB:[1,1],gAMA:[4,4],cHRM:[32,32],pHYs:[9,9]};
+    if(sizes[k]&&!between(l,...sizes[k])||k==="PLTE"&&(!between(l,3,768)||l%3))throw Error("Invalid palette or PNG metadata.");
+    if(k==="IDAT"){if(finishedIDAT)throw Error("Noncontiguous PNG image data.");inIDAT=true;idat=idat||!!l}else if(inIDAT)finishedIDAT=true;
+    if(k==="IEND"){if(l||end!==u.length||!idat)throw Error("Invalid PNG ending.");return {w,h}}
+    i=end;
+  }
+  throw Error("Incomplete PNG.");
+}
+// Accept ordinary local exports with metadata, but discard ancillary unknown
+// chunks before raster decoding. Critical unknown chunks and APNG are rejected.
+function cleanUpload(u){
+  if(u.length<33||u.length>PNGMAX||![137,80,78,71,13,10,26,10].every((b,i)=>u[i]===b))throw Error("Choose a PNG no larger than 768 KiB.");
+  const v=new DataView(u.buffer,u.byteOffset,u.byteLength),parts=[u.subarray(0,8)],allowed=new Set(["IHDR","PLTE","IDAT","IEND","tRNS","sRGB","gAMA","cHRM","pHYs"]);
+  let removed=false,ended=false,idat=false,after=false;
+  for(let i=8;i+12<=u.length;){
+    const l=v.getUint32(i),end=i+12+l,k=String.fromCharCode(...u.subarray(i+4,i+8));
+    if(end>u.length||!/^[A-Za-z]{4}$/.test(k)||crc(u,i+4,end-4)!==v.getUint32(end-4)||i===8&&k!=="IHDR"||["acTL","fcTL","fdAT"].includes(k))throw Error("Invalid or animated PNG.");
+    if(k==="IDAT"){if(after)throw Error("Noncontiguous PNG image data.");idat=true}else if(idat)after=true;
+    if(allowed.has(k))parts.push(u.subarray(i,end));else if(/^[a-z]/.test(k))removed=true;else throw Error("Unsupported critical PNG chunk.");
+    if(k==="IEND"){if(end!==u.length)throw Error("Invalid PNG ending.");ended=true;break}
+    i=end;
+  }
+  if(!ended)throw Error("Incomplete PNG.");
+  let bytes=u;if(removed){bytes=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let p=0;for(const b of parts){bytes.set(b,p);p+=b.length}}
+  const dims=readPNG(bytes);
+  return {bytes,dims,removed};
+}
+function encode64(u){
+  let binary="";
+  for(let i=0;i<u.length;i+=16384)binary+=String.fromCharCode(...u.subarray(i,i+16384));
+  return btoa(binary);
+}
+async function decodedImage(u){
+  const img=new Image();img.src="data:image/png;base64,"+encode64(u);await img.decode();return img;
+}
+async function imageData(file,opacity){
+  if(!file||file.size>PNGMAX)throw Error("Choose a local PNG of at most 768 KiB.");
+  const incoming=cleanUpload(new Uint8Array(await file.arrayBuffer()));
+  let {bytes: u,dims}=incoming;
+  const img=await decodedImage(u);
+  if(incoming.removed){
+    // Never decode a compressed metadata profile or other discarded bytes.
+    // Canvas re-encoding provides a fresh metadata-free raster when compact.
+    const cv=document.createElement("canvas");cv.width=dims.w;cv.height=dims.h;
+    cv.getContext("2d").drawImage(img,0,0);
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    if(blob&&blob.size<=PNGMAX){
+      try{u=cleanUpload(new Uint8Array(await blob.arrayBuffer())).bytes}catch(_){/* Original sanitized, validated binary remains safe. */}
+    }
+  }
+  const data={png_base64:encode64(u),opacity};
+  readPNG(u);
+  return {data,img,...dims};
+}
+const images=new Map();
+function artworkImg(a){return a&&images.get(a.png_base64)}
+function pruneImages(){
+  const used=new Set(items.filter(o=>o.artwork).map(o=>o.artwork.png_base64));
+  if(fieldArt)used.add(fieldArt.data.png_base64);
+  for(const key of images.keys())if(!used.has(key))images.delete(key);
+}
+function validate(){
+  const f=field();
+  if(!positive(f.width)||!positive(f.height)||f.width<=1||f.height<=1)throw Error("Interior dimensions must be >1 and ≤2000 inches.");
+  if(!textOK(f.name,128)||!textOK(f.season,64)||!textOK(f.source,512))throw Error("Provide printable name, season and source.");
+  let ids=new Set(),active=0,dy=0,assets=0,pixels=0;
+  const art=a=>{if(a){const im=artworkImg(a);if(!im||!between(a.opacity,0,1))throw Error("Invalid artwork.");assets++;pixels+=im.w*im.h}};
+  art(f.artwork);
+  if(items.length>512)throw Error("Maximum 512 objects.");
+  for(const o of items){
+    if(!sane(o.id)||!sane(o.kind)||o.kind.toLowerCase()==="perimeter"||ids.has(o.id.toLowerCase()))throw Error("Each object needs a unique ASCII ID and a valid kind.");
+    ids.add(o.id.toLowerCase());
+    if(!between(o.x,-f.width/2,f.width/2)||!between(o.y,-f.height/2,f.height/2)||!positive(o.width)||!positive(o.length)||!between(o.rotation,-360,360)||!inside(o,f.width,f.height))throw Error(o.id+": invalid or out-of-field parent envelope.");
+    if(!between(o.z_min,0,144)||!between(o.z_max,o.z_min,144))throw Error(o.id+": invalid height.");
+    if(o.physics){dy++;if(!o.solid||o.hitboxes||!positive(o.physics.mass_lb,10000)||!between(o.physics.friction,0,1)||!between(o.physics.restitution,0,1))throw Error(o.id+": dynamic body requires a solid single rectangle and valid mass/friction/restitution.")}
+    if(o.hitboxes){if(!o.solid&&!o.sensor_visible||o.hitboxes.length<1||o.hitboxes.length>16)throw Error(o.id+": 1–16 active static rectangles required.");for(const b of o.hitboxes){if(!positive(b.width)||!positive(b.length)||!between(b.rotation,-360,360)||!inside(b,o.width,o.length))throw Error(o.id+": hitbox outside parent or invalid dimensions.")}}
+    active+=o.solid||o.sensor_visible?(o.hitboxes?.length||1):0;
+    art(o.artwork);
+  }
+  if(active>512||dy>64||assets>32||pixels>16777216)throw Error("Field exceeds 512 active boxes, 64 dynamic bodies, 32 images or 16,777,216 image pixels.");
+  const json=JSON.stringify(f,null,2)+"\n";if(new TextEncoder().encode(json).length>MAX)throw Error("Field exceeds the packed 2 MiB limit.");
+  return json;
+}
+function message(s,bad=false){$("status").textContent=s;$("status").classList.toggle("bad",bad)}
+function screen(x,y){return [proj.cx+x*proj.s,proj.cy-y*proj.s]}
+function coords(ev){const r=C.getBoundingClientRect();return [(ev.clientX-r.left-proj.cx)/proj.s,(proj.cy-(ev.clientY-r.top))/proj.s]}
+function path(o){const q=rectCorners(o).map(([x,y])=>screen(x,y));ctx.beginPath();q.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
+function paint(o,index){
+  const active=index===selected;
+  path(o);ctx.fillStyle=o.hitboxes?"#5c9eb91a":o.color+(o.solid?"60":"22");ctx.fill();ctx.strokeStyle=active?"#63def4":o.color;ctx.lineWidth=active?2:1;ctx.setLineDash(o.sensor_visible?[]:[5,4]);ctx.stroke();ctx.setLineDash([]);
+  const art=artworkImg(o.artwork);
+  if(art){const [x,y]=screen(o.x,o.y);ctx.save();ctx.translate(x,y);ctx.rotate(rad(o.rotation));ctx.globalAlpha=o.artwork.opacity;ctx.drawImage(art.img,-o.width/2*proj.s,-o.length/2*proj.s,o.width*proj.s,o.length*proj.s);ctx.restore();path(o);ctx.strokeStyle=active?"#63def4":o.color;ctx.stroke()}
+  o.hitboxes?.forEach((b,j)=>{path(hitWorld(o,b));ctx.fillStyle=active&&j===child?"#ffcc7e66":"#ffcc7e26";ctx.fill();ctx.strokeStyle=active&&j===child?"#ffd485":"#ba966a";ctx.lineWidth=active&&j===child?2:1;ctx.stroke()});
+  const [x,y]=screen(o.x,o.y);ctx.font="11px system-ui";ctx.textAlign="center";ctx.fillStyle="#f0fcff";ctx.fillText(o.id,x,y+4,Math.max(24,o.width*proj.s+18));
+}
+function render(){
+  const r=C.getBoundingClientRect(),w=r.width,h=r.height,dpr=Math.min(devicePixelRatio||1,2);
+  if(C.width!==Math.round(w*dpr)||C.height!==Math.round(h*dpr)){C.width=Math.round(w*dpr);C.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const f=field();if(!positive(f.width)||!positive(f.height)||f.width<=1||f.height<=1){proj=null;return}
+  proj={cx:w/2,cy:h/2,s:Math.min((w-36)/f.width,(h-36)/f.height)};
+  const left=proj.cx-f.width/2*proj.s,top=proj.cy-f.height/2*proj.s,ww=f.width*proj.s,hh=f.height*proj.s;
+  ctx.fillStyle="#2a3742";ctx.fillRect(left,top,ww,hh);ctx.save();ctx.beginPath();ctx.rect(left,top,ww,hh);ctx.clip();
+  if(fieldArt){ctx.globalAlpha=fieldArt.data.opacity;ctx.drawImage(fieldArt.img,left,top,ww,hh);ctx.globalAlpha=1}
+  let step=12;while(Math.max(f.width,f.height)/step>30)step*=2;
+  ctx.strokeStyle="#d4e1e327";ctx.lineWidth=1;ctx.beginPath();
+  for(let x=Math.ceil(-f.width/2/step)*step;x<=f.width/2;x+=step){const q=screen(x,0)[0];ctx.moveTo(q,top);ctx.lineTo(q,top+hh)}
+  for(let y=Math.ceil(-f.height/2/step)*step;y<=f.height/2;y+=step){const q=screen(0,y)[1];ctx.moveTo(left,q);ctx.lineTo(left+ww,q)}
+  ctx.stroke();
+  items.forEach(paint);
+  if(drag&&mode!=="select"){const o=draft();if(o){path(o);ctx.fillStyle="#42c4e12a";ctx.fill();ctx.strokeStyle=mode==="hit"?"#ffd485":"#63def4";ctx.lineWidth=2;ctx.stroke()}}
+  ctx.restore();ctx.strokeStyle="#a9c3d8";ctx.lineWidth=2;ctx.strokeRect(left,top,ww,hh);
+  ctx.fillStyle="#cae0ec";ctx.font="11px system-ui";ctx.textAlign="left";ctx.fillText("+Y ↑",left,Math.max(11,top-6));ctx.fillText("+X →",left+ww-30,Math.min(h-5,top+hh+13));
+  $("count").textContent=items.length+(items.length===1?" object":" objects");
+}
+function list(el,text,on){const b=document.createElement("button");b.textContent=text;b.onclick=on;el.appendChild(b);return b}
+function current(){return items[selected]}
+function sync(){
+  pruneImages();  const o=current(),h=o?.hitboxes?.[child];$("objects").replaceChildren();items.forEach((a,i)=>list($("objects"),a.id+" · "+(a.physics?"Dynamic":"Static"),()=>{selected=i;child=-1;sync()}).classList.toggle("active",i===selected));
+  $("inspector").hidden=!o;$("empty").hidden=!!o;$("deleteObject").disabled=!o;
+  const eligible=!!o&&!o.physics&&(o.solid||o.sensor_visible)&&(o.hitboxes?.length||0)<16;
+  $("drawHit").disabled=!eligible;$("addHit").disabled=!eligible;
+  if(mode==="hit"&&!eligible)setMode("select");
+  if(o){
+    for(const [id,k] of [["objId","id"],["objKind","kind"],["ox","x"],["oy","y"],["ow","width"],["oh","length"],["or","rotation"],["z0","z_min"],["z1","z_max"],["color","color"]])$(id).value=o[k];
+    $("solid").checked=o.solid;$("visible").checked=o.sensor_visible;$("body").value=o.physics?"dynamic":"static";$("material").hidden=!o.physics;
+    for(const k of ["mass","friction","restitution"])$(k).value=o.physics?.[k==="mass"?"mass_lb":k]??(k==="mass"?.5:k==="friction"?.35:.05);
+    $("objOp").value=o.artwork?.opacity??1;$("removeObjArt").disabled=!o.artwork;
+    $("hitboxes").replaceChildren();o.hitboxes?.forEach((b,i)=>list($("hitboxes"),"Rectangle "+(i+1)+" · "+b.width+" × "+b.length+" in",()=>{child=i;sync()}).classList.toggle("active",i===child));
+    $("hitEditor").hidden=!h;if(h)for(const [id,k] of [["hx","x"],["hy","y"],["hw","width"],["hh","length"],["hr","rotation"]])$(id).value=h[k];
+  }
+  render();
+}
+function setMode(m){mode=m;for(const [id,v] of [["select","select"],["draw","draw"],["drawHit","hit"]])$(id).setAttribute("aria-pressed",String(mode===v));C.style.cursor=mode==="select"?"grab":"crosshair"}
+function draft(){if(!drag)return null;const p=drag.a,q=drag.b;let a=p,b=q;const o=current();if(mode==="hit"&&o){a=local(o,...p);b=local(o,...q)}const box={x:round((a[0]+b[0])/2),y:round((a[1]+b[1])/2),width:round(Math.abs(a[0]-b[0])),length:round(Math.abs(a[1]-b[1])),rotation:0};return mode==="hit"&&o?hitWorld(o,box):box}
+function newID(){let s;do{s="object-"+serial++}while(items.some(o=>o.id===s));return s}
+C.addEventListener("pointerdown",ev=>{if(!proj)return;const p=coords(ev);if(mode==="select"){selected=-1;for(let i=items.length-1;i>=0;i--){const o=items[i],[x,y]=local(o,...p);if(Math.abs(x)<=o.width/2&&Math.abs(y)<=o.length/2){selected=i;break}}child=-1;sync()}drag={a:p,b:p,old:mode==="select"&&current()?{x:current().x,y:current().y}:null};C.setPointerCapture(ev.pointerId)});
+C.addEventListener("pointermove",ev=>{if(!proj)return;const q=coords(ev);$("coords").textContent="x "+q[0].toFixed(2)+" / y "+q[1].toFixed(2)+" in";if(!drag)return;drag.b=q;if(mode==="select"&&drag.old&&current()){current().x=round(drag.old.x+q[0]-drag.a[0]);current().y=round(drag.old.y+q[1]-drag.a[1])}render()});
+C.addEventListener("pointerup",ev=>{if(!drag)return;drag.b=coords(ev);try{if(mode!=="select"){const d=draft();if(d.width>.05&&d.length>.05){if(mode==="draw"){const o={id:newID(),kind:"obstacle",...d,z_min:0,z_max:6,solid:true,sensor_visible:true,color:"#90B9CC"};items.push(o);selected=items.length-1;child=-1;try{validate()}catch(e){items.pop();selected=-1;throw e}}
+else if(current()&&!current().physics&&(current().solid||current().sensor_visible)){const o=current(),[x,y]=local(o,d.x,d.y),b={x:round(x),y:round(y),width:d.width,length:d.length,rotation:0};(o.hitboxes??=[]).push(b);try{validate();child=o.hitboxes.length-1}catch(e){o.hitboxes.pop();if(!o.hitboxes.length)delete o.hitboxes;throw e}}
+message("Rectangle created. Use inspector for exact dimensions.")}}
+else if(current()&&drag.old){try{validate()}catch(e){Object.assign(current(),drag.old);throw e}message("Position updated.")}}catch(e){message(e.message,true)}drag=null;sync()});
+C.addEventListener("pointercancel",()=>{if(drag?.old&&current())Object.assign(current(),drag.old);drag=null;sync()});
+for(const [id,m] of [["select","select"],["draw","draw"],["drawHit","hit"],["addHit","hit"]])$(id).onclick=()=>setMode(m);
+for(const id of ["fw","fh"])$(id).oninput=render;
+for(const [id,k] of [["objId","id"],["objKind","kind"],["ox","x"],["oy","y"],["ow","width"],["oh","length"],["or","rotation"],["z0","z_min"],["z1","z_max"],["color","color"],["solid","solid"],["visible","sensor_visible"]])$(id).onchange=()=>{const o=current();if(!o)return;const old=o[k];o[k]=["objId","objKind","color"].includes(id)?$(id).value:["solid","visible"].includes(id)?$(id).checked:value(id);try{validate();message("Value updated.")}catch(e){o[k]=old;message(e.message,true)}sync()};
+$("body").onchange=()=>{const o=current();if(!o)return;const old=o.physics;if($("body").value==="dynamic")o.physics={body:"dynamic",mass_lb:.5,friction:.35,restitution:.05};else delete o.physics;try{validate();message("Body updated.")}catch(e){if(old)o.physics=old;else delete o.physics;message(e.message,true)}sync()};
+for(const k of ["mass","friction","restitution"])$(k).onchange=()=>{const o=current();if(!o?.physics)return;const prop=k==="mass"?"mass_lb":k,old=o.physics[prop];o.physics[prop]=value(k);try{validate();message("Material updated.")}catch(e){o.physics[prop]=old;message(e.message,true)}sync()};
+for(const [id,k] of [["hx","x"],["hy","y"],["hw","width"],["hh","length"],["hr","rotation"]])$(id).onchange=()=>{const b=current()?.hitboxes?.[child];if(!b)return;const old=b[k];b[k]=value(id);try{validate();message("Hitbox updated.")}catch(e){b[k]=old;message(e.message,true)}sync()};
+$("deleteHit").onclick=()=>{const o=current();if(!o?.hitboxes)return;o.hitboxes.splice(child,1);if(!o.hitboxes.length)delete o.hitboxes;child=-1;sync()};
+$("deleteObject").onclick=()=>{if(current()){items.splice(selected,1);selected=-1;child=-1;sync()}};
+$("loadArt").onclick=()=>$("artFile").click();$("loadObjArt").onclick=()=>$("objArtFile").click();
+$("artFile").onchange=async()=>{const old=fieldArt;try{const art=await imageData($("artFile").files[0],value("artOp"));images.set(art.data.png_base64,art);fieldArt=art;validate();$("removeArt").disabled=false;message("Local PNG loaded. Set measured field dimensions; compare image aspect to the field.")}catch(e){fieldArt=old;message(e.message,true)}$("artFile").value="";pruneImages();render()};
+$("objArtFile").onchange=async()=>{const o=current();if(!o)return;const old=o.artwork;try{const art=await imageData($("objArtFile").files[0],value("objOp"));images.set(art.data.png_base64,art);o.artwork=art.data;validate();message("Local object PNG attached.")}catch(e){if(old)o.artwork=old;else delete o.artwork;message(e.message,true)}$("objArtFile").value="";sync()};
+$("artOp").oninput=()=>{if(fieldArt){fieldArt.data.opacity=value("artOp");render()}};$("objOp").oninput=()=>{if(current()?.artwork){current().artwork.opacity=value("objOp");render()}};
+$("removeArt").onclick=()=>{fieldArt=null;$("removeArt").disabled=true;pruneImages();render()};$("removeObjArt").onclick=()=>{if(current()){delete current().artwork;sync()}};
+$("export").onclick=()=>{try{const data=validate(),url=URL.createObjectURL(new Blob([data],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="authored-field.aerofield.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message("Field downloaded. Validate with aerofield.py before importing.")}catch(e){message(e.message,true)}};
+new ResizeObserver(render).observe(C);sync();setMode("draw");
+</script></body></html>

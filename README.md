@@ -4,7 +4,7 @@ Create field layouts for **AERO Addons SIM** using a small, cross-platform, self
 
 A field package describes an arena as oriented rectangular objects (goals, obstacles, starting objects, markings) and straight structural segments. The simulator reads geometry to draw its field, test collisions and model distance-sensor visibility. Geometry is independent of robot code and features.
 
-**SDK 1.1.0** adds optional physics and modeled appearances to schema version 1. Existing field packages remain valid without conversion. Older strict validators and SIM builds reject the new properties; use a field-model-compatible SIM build for new packages. See [release notes](CHANGELOG.md).
+**SDK 1.2.0** supports custom field and object PNG artwork, static compound hitboxes, optional physics and modeled appearances in schema version 1. Existing field packages remain valid without conversion. Older strict validators and SIM builds reject the new properties; use a field-model-compatible SIM build for new packages. See [release notes](CHANGELOG.md).
 
 ## Quick start
 
@@ -34,8 +34,13 @@ The training example is **synthetic**; it is intentionally not a representation 
 
 [Model a push lane](docs/modeling.md) takes you from measurements to an appearance, a collision footprint, a movable pin, and a fixed rail. Try the complete [practice field](examples/push-lane.aerofield.json) or [view its static SDK preview](examples/push-lane.svg). Existing fields do not need conversion. Importing fields that use the new properties requires a SIM build with field-model support.
 
+## Trace a field from CAD artwork
+
+Open the downloaded [Field Studio](tools/field-editor.html) locally in your browser to draw and adjust field geometry over a calibrated top-down PNG. Choose artwork for the field or a particular object and draw separate hitboxes inside static fixtures with openings. Export a validated-format field package, verify it with the Python SDK, and import into a compatible SIM. Follow the [complete CAD and drawing guide](docs/cad-authoring.md). Try the [synthetic CAD example](examples/cad-traced.aerofield.json).
+
 ## Documentation
 
+- [Offline Field Studio and CAD tracing](docs/cad-authoring.md)
 - [Authoring your first field](docs/authoring.md)
 - [Geometry and complete format reference](docs/reference.md)
 - [Testing and contributing a field](docs/contributing.md)

@@ -28,6 +28,6 @@ Do not include passwords, private Depot manifests, private SIM source, proprieta
 
 Keep new schema properties backwards compatible with applications until a new explicit schema version has been supported. Coordinate a validator change with the simulator's importer; the desktop clients should not silently ignore unknown properties that could affect collision or sensor results.
 
-Test standard dimensions, non-square fields, rotation, open structures and z-ranges. For reject-path tests include malformed UTF-8/JSON, duplicate keys, NaN/infinity, invalid numeric types, out-of-bounds rotated corners/segments, duplicate IDs, duplicate perimeter segments, and field complexity limits. Keep test packages synthetic; no production credentials are needed.
+Test standard dimensions, non-square fields, rotation, open structures, z-ranges and compound hitboxes. In particular, check that a traced opening is actually traversable/sensor-visible, and that removing artwork never affects physics. See [CAD tracing tests](cad-authoring.md#4-compare-visuals-against-actual-simulation). For reject-path tests include malformed UTF-8/JSON, duplicate keys, NaN/infinity, invalid numeric types, out-of-bounds rotated corners/segments, duplicate IDs, duplicate perimeter segments, and field complexity limits. Keep test packages synthetic; no production credentials are needed.
 
 API tools should remain safe even for untrusted JSON input: bounded and declarative, no execution, archive extraction, remote asset loading or path references inside packages.

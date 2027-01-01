@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "RECF Achieve Pinnacle v4.0 (portable perimeter)",
+  "name": "RECF Achieve Pinnacle v4.0 (portable perimeter; loaded practice targets)",
   "season": "2026-2027",
   "width": 140.4,
   "height": 140.4,
@@ -11,14 +11,15 @@
     "perimeter": "RECF nominal 12 ft field; selected legal VEX Portable Competition Field Perimeter 276-8242 inner dimension 140.40 in, 11.54 in wall height measured from supporting surface. Other permitted perimeters may differ.",
     "measurements": "Manual approximate heights: goals 3.25, 5.77, 8.77 in; pin 6.50 x 3.02 in; cup 6.48 x 3.16 in. Fixture centers estimated from Figure 3.0.2 and 23.4 in tile grid. Goal width, roller and loader height and footprint are schematic estimates, not CAD.",
     "tolerance": "Manual section 7.3.2 permits placement variation of +/-1 in. Measure the actual field and sensor heights before depending on close clearances. Perimeter returns assume reflective surfaces; transparent legal walls may not return a usable distance.",
-    "geometry_semantics": "15 fixed fixtures keep their rectangular envelopes. Sixteen loose pins and four isolated cups can be pushed and sensed at their current pose and height. Goal/corner-group contents are artwork only; stacked play, tip-over, roller rotation and loader articulation are not modeled.",
-    "start_layout": "Setup per Figure 3.0.2. Two-tone loose pin colors travel with the pin. Off-field supplies and robot preloads are omitted. Standing/nested pieces and fixture surfaces are schematic; orientation and spacing follow the existing model.",
+    "geometry_semantics": "Seven goals and four rollers remain fixed, with four static pin-plus-cup loader targets. Loader frames are decorative, not filled obstacles. Sixteen loose pins and four isolated cups move; goal/corner contents are artwork. Stacking/grasping/scoring and articulated fixtures are not modeled.",
+    "start_layout": "Placement based on Figure 3.0.2. Four loaders show optional replenished practice stand-ins, not extra official starting game objects. Off-field supplies and robot preloads omitted. Two-tone colors and nesting/fixture dimensions are schematic.",
     "cup_count_note": "Figure 3.0.2 shows 16 cups on the fixed starting layout (four 3-cup groups plus four singles). The count table gives 20 on-field; the four robot-held preload cups shown beside the driver boxes account for the difference. Robot preload placement is not modeled.",
     "roller_states": "All four face yellow into the field initially. Red-zone and Neutral 2 red outward, blue down; blue-zone and Neutral 1 blue outward, red down.",
     "source_figure": "https://games.recf.org/manuals/uploads/d94a93c4-bb90-4bee-9234-cd4ac32c91e2.png",
     "tile_pitch_in": 23.4,
     "updated": "2026-12-31",
-    "physics_calibration": "SIM practice baselines only (not measured or official): lying pin 0.22 lb, friction 0.34, restitution 0.05; standing single cup 0.18 lb, friction 0.39, restitution 0.03. Compare slide distance on your actual tiles and replace these values before drawing conclusions about a route."
+    "physics_calibration": "SIM practice baselines only (not measured or official): lying pin 0.22 lb, friction 0.34, restitution 0.05; standing single cup 0.18 lb, friction 0.39, restitution 0.03. Compare slide distance on your actual tiles and replace these values before drawing conclusions about a route.",
+    "loader_practice_targets": "Loader frames 4.5 x 4.0 in use decorative artwork and no collision/range surface. Static centered pin + cup practice target 3.16 x 3.16 in, height 9.98 in (estimated nested stack; cup 6.48 + 3.5 protruding pin). Fixture is repeatedly available, not grasp/reload physics. Manual rule 3.3.4: loading occurs during play, not before."
   },
   "elements": [
     {
@@ -339,13 +340,40 @@
       "rotation": 0,
       "z_min": 0,
       "z_max": 11.0,
-      "solid": true,
-      "sensor_visible": true,
+      "solid": false,
+      "sensor_visible": false,
       "color": "#D44748",
       "appearance": {
         "shape": "box",
         "accent_color": "#DDE4EB"
       }
+    },
+    {
+      "id": "loader-red-north-practice-target",
+      "kind": "loader-target",
+      "x": -35.1,
+      "y": -68.2,
+      "width": 3.16,
+      "length": 3.16,
+      "rotation": 0,
+      "z_min": 0,
+      "z_max": 9.98,
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#D44748"
+      },
+      "hitboxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 3.16,
+          "length": 3.16,
+          "rotation": 0
+        }
+      ]
     },
     {
       "id": "loader-red-south",
@@ -357,13 +385,40 @@
       "rotation": 0,
       "z_min": 0,
       "z_max": 11.0,
-      "solid": true,
-      "sensor_visible": true,
+      "solid": false,
+      "sensor_visible": false,
       "color": "#D44748",
       "appearance": {
         "shape": "box",
         "accent_color": "#DDE4EB"
       }
+    },
+    {
+      "id": "loader-red-south-practice-target",
+      "kind": "loader-target",
+      "x": 35.1,
+      "y": -68.2,
+      "width": 3.16,
+      "length": 3.16,
+      "rotation": 0,
+      "z_min": 0,
+      "z_max": 9.98,
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#D44748"
+      },
+      "hitboxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 3.16,
+          "length": 3.16,
+          "rotation": 0
+        }
+      ]
     },
     {
       "id": "loader-blue-north",
@@ -372,16 +427,43 @@
       "y": 68.2,
       "width": 4.5,
       "length": 4.0,
-      "rotation": 0,
+      "rotation": 180,
       "z_min": 0,
       "z_max": 11.0,
-      "solid": true,
-      "sensor_visible": true,
+      "solid": false,
+      "sensor_visible": false,
       "color": "#2784C2",
       "appearance": {
         "shape": "box",
         "accent_color": "#DDE4EB"
       }
+    },
+    {
+      "id": "loader-blue-north-practice-target",
+      "kind": "loader-target",
+      "x": -35.1,
+      "y": 68.2,
+      "width": 3.16,
+      "length": 3.16,
+      "rotation": 180,
+      "z_min": 0,
+      "z_max": 9.98,
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#2784C2"
+      },
+      "hitboxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 3.16,
+          "length": 3.16,
+          "rotation": 0
+        }
+      ]
     },
     {
       "id": "loader-blue-south",
@@ -390,16 +472,43 @@
       "y": 68.2,
       "width": 4.5,
       "length": 4.0,
-      "rotation": 0,
+      "rotation": 180,
       "z_min": 0,
       "z_max": 11.0,
-      "solid": true,
-      "sensor_visible": true,
+      "solid": false,
+      "sensor_visible": false,
       "color": "#2784C2",
       "appearance": {
         "shape": "box",
         "accent_color": "#DDE4EB"
       }
+    },
+    {
+      "id": "loader-blue-south-practice-target",
+      "kind": "loader-target",
+      "x": 35.1,
+      "y": 68.2,
+      "width": 3.16,
+      "length": 3.16,
+      "rotation": 180,
+      "z_min": 0,
+      "z_max": 9.98,
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#2784C2"
+      },
+      "hitboxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 3.16,
+          "length": 3.16,
+          "rotation": 0
+        }
+      ]
     },
     {
       "id": "roller-red",

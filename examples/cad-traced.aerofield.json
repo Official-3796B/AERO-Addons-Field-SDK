@@ -1,0 +1,57 @@
+{
+  "approximation": true,
+  "artwork": {
+    "opacity": 0.8,
+    "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAYAAABeUmTwAAACaklEQVR42u3UoRGAMBBFQRpCoZEMAoNH0hxFUAI9BaKjgru5Fefhv9kM1/0U57LeYAQHwHfjvIa87TjLtOxhr35/1O0j7w8AAAAAAAAAAAAAAAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAgAAgAAAACAAAAAIAAAAAAAAAAAAAAAAAAAAYH8AALA/AADYHwAA7A8AAPYHAAD7AwCA/QEAwP4AAGB/AACwPwAA2B8AAOwPAAD2BwAA+wMAgP0BAMD+/QDqjziX5RoAXlAvaKb9AQAAAAAAAAAAAAAAAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAEAAAAAQAAAABAAAAAEAAAAAAAAAAAAAAAAAAADsDwAA9gcAAPsDAID9AQDA/gAAYH8AALA/AADYHwAA7A8AAPYHAAD7AwCA/QEAwP4AAGB/AACwPwAA2B8AAOzfBaD+iHNZrgHgBfWCZtofAAAAAAAAAAAAAAAAAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAQAAAABAABAAAAAEAAAAAAAAAAAAAAAAAAAAMD+AABgfwAAsD8AANgfAADsDwAA9gcAAPsDAID9AQDA/gAAYH8AALA/AADYHwAA7A8AAPYHAAD7/wTgXMYDwKW+Fw64lq/peJZSAAAAAElFTkSuQmCC"
+  },
+  "elements": [
+    {
+      "artwork": {
+        "opacity": 1,
+        "png_base64": "iVBORw0KGgoAAAANSUhEUgAAAHgAAABkCAYAAABNcPQyAAABIklEQVR42u3YwQ1AQABFQS0pRicaUYkiFEYLexEe8xK3Pe1ENvnTsh+n77vf5BJ+Ajyv29DnfOs8YMAuFLDzgJ0H7Dxg5wE7DxiwC/oe8PD0pUe7fYt2xVHg4V9erwC+7Q12xYAFWIAFGDBgwIABAwas1wObKlvAtmjAtmhvMGDAAizAAizAgAEDBgxYRWBTZQvYFg3YFu0NBgxYgAVYgAUYMGDAgAGrCGyqbAHbogHbor3BgAELsAALsAADBgwYMGAVgU2VLWBbNGBbtDcYMGABFmABFmDAgAEDBqwisKmyBWyLBmyL9gYDBizAAizAAgwYMGDAgFUENlW2gG3RgG3R3mDAgAVYgAVYgAEDBgwYsIrApsoWsC0asC3aGww4D3wB9ucXKD49Gb8AAAAASUVORK5CYII="
+      },
+      "color": "#4EB6D2",
+      "hitboxes": [
+        {
+          "length": 20,
+          "rotation": 0,
+          "width": 2.4,
+          "x": -10.8,
+          "y": 0
+        },
+        {
+          "length": 20,
+          "rotation": 0,
+          "width": 2.4,
+          "x": 10.8,
+          "y": 0
+        },
+        {
+          "length": 2.4,
+          "rotation": 0,
+          "width": 19.2,
+          "x": 0,
+          "y": 8.8
+        }
+      ],
+      "id": "open-goal",
+      "kind": "obstacle",
+      "length": 20,
+      "rotation": 10,
+      "sensor_visible": true,
+      "solid": true,
+      "width": 24,
+      "x": 0,
+      "y": 12,
+      "z_max": 8,
+      "z_min": 0
+    }
+  ],
+  "height": 72,
+  "name": "Synthetic CAD tracing lane",
+  "schema_version": 1,
+  "season": "Practice",
+  "segments": [],
+  "source": "Fictional illustration drawn for the Field SDK. Not competition geometry.",
+  "width": 96
+}
