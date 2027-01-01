@@ -15,6 +15,7 @@ from typing import Any
 MAX_BYTES = 2 * 1024 * 1024
 MAX_ELEMENTS = 512
 MAX_SEGMENTS = 1024
+MAX_DYNAMIC = 64
 EPS = 1e-6
 IDENT = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}\Z")
 COLOR = re.compile(r"#[0-9A-Fa-f]{6}\Z")
@@ -108,6 +109,7 @@ def _boolean(value, where):
 
 def _common(obj, where):
     _ident(obj["kind"], where + ".kind")
+    require(obj["kind"].casefold() != "perimeter", where + ".kind", "perimeter is reserved for automatic walls")
     _boolean(obj["solid"], where + ".solid")
     _boolean(obj["sensor_visible"], where + ".sensor_visible")
     z0 = _number(obj["z_min"], 0, 144, where + ".z_min")
@@ -115,6 +117,28 @@ def _common(obj, where):
     if "color" in obj:
         require(isinstance(obj["color"], str) and COLOR.fullmatch(obj["color"]) is not None,
                 where + ".color", "expected #RRGGBB")
+
+
+def _model(box, where):
+    if "physics" in box:
+        p = box["physics"]
+        prefix = where + ".physics"
+        _object(p, {"body", "mass_lb", "friction", "restitution"}, set(), prefix)
+        require(p["body"] in ("static", "dynamic"), prefix + ".body", "expected static or dynamic")
+        require(p["body"] != "dynamic" or box["solid"], prefix + ".body", "a dynamic element must be solid")
+        _number(p["mass_lb"], 0, 10_000, prefix + ".mass_lb", strict_lo=True)
+        for key in ("friction", "restitution"):
+            _number(p[key], 0, 1, prefix + "." + key)
+    if "appearance" in box:
+        a = box["appearance"]
+        prefix = where + ".appearance"
+        _object(a, {"shape"}, {"accent_color"}, prefix)
+        require(a["shape"] in ("box", "pin", "cup", "goal", "roller"),
+                prefix + ".shape", "expected box, pin, cup, goal or roller")
+        if "accent_color" in a:
+            c = a["accent_color"]
+            require(isinstance(c, str) and COLOR.fullmatch(c) is not None,
+                    prefix + ".accent_color", "expected #RRGGBB")
 
 
 def corners(box):
@@ -156,13 +180,18 @@ def validate(field: Any) -> dict:
                 "field." + key, f"expected 0–{limit} entries")
 
     ids = set()
+    dynamic_count = 0
     for i, b in enumerate(field["elements"]):
         where = f"field.elements[{i}]"
-        _object(b, BOX, {"color"}, where)
+        _object(b, BOX, {"color", "appearance", "physics"}, where)
         _ident(b["id"], where + ".id")
         require(b["id"].casefold() not in ids, where + ".id", "duplicate ID (case-insensitive)")
         ids.add(b["id"].casefold())
         _common(b, where)
+        _model(b, where)
+        if b.get("physics", {}).get("body") == "dynamic":
+            dynamic_count += 1
+            require(dynamic_count <= MAX_DYNAMIC, where + ".physics", "maximum 64 dynamic elements per field")
         _number(b["x"], -width/2, width/2, where + ".x")
         _number(b["y"], -height/2, height/2, where + ".y")
         _number(b["width"], 0, 2000, where + ".width", strict_lo=True)
@@ -224,7 +253,8 @@ def preview(field: dict) -> str:
         f'<path d="M{fmt(center_x-8)} {fmt(center_y)}h16m-8-8v16" stroke="#90a4b8" fill="none"/>',
     ]
     # Guide grid: 24 inches when suitable; adaptive spacing limits display clutter.
-    step = 24
+    pitch = field.get("metadata", {}).get("tile_pitch_in")
+    step = pitch if type(pitch) in (int, float) and 0.25 <= pitch <= 2000 else 24
     while max(w, h) / step > 24: step *= 2
     for n in range(math.ceil(-w/2/step), math.floor(w/2/step)+1):
         a,b=xy(n*step,-h/2); c,d=xy(n*step,h/2)
@@ -239,6 +269,25 @@ def preview(field: dict) -> str:
         dash=' stroke-dasharray="4 3"' if not b["sensor_visible"] else ""
         opacity=".72" if b["solid"] else ".20"
         out.append(f'<polygon points="{pts(corners(b))}" fill="{color}" fill-opacity="{opacity}" stroke="{color}" stroke-width="1.2"{dash}><title>{title(b["id"])} ({title(b["kind"])})</title></polygon>')
+        # The dashed/solid collision envelope remains visible around the artwork.
+        if "appearance" in b:
+            art = b["appearance"]
+            accent = art.get("accent_color", "#DCEAF4")
+            x, y = xy(b["x"], b["y"])
+            ww, hh = b["width"]*scale, b["length"]*scale
+            out.append(f'<g transform="translate({fmt(x)} {fmt(y)}) rotate({fmt(b["rotation"])}) scale({fmt(ww)} {fmt(hh)})" fill="{color}" stroke="{accent}" stroke-width=".055">')
+            shapes = {
+                "box": '<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/>',
+                "pin": '<ellipse rx=".44" ry=".46"/><ellipse rx=".22" ry=".24" fill="none"/>',
+                "cup": '<ellipse rx=".46" ry=".46"/><ellipse rx=".35" ry=".35" fill="#293240"/><ellipse rx=".18" ry=".18" fill="none"/>',
+                "goal": '<path d="M-.43 .42V-.42H.43V.42H.30V-.27H-.30V.42Z"/>',
+                "roller": '<rect x="-.42" y="-.34" width=".84" height=".68" rx=".16"/><path d="M-.26 -.23V.23M0 -.23V.23M.26 -.23V.23" fill="none"/>',
+            }
+            if art["shape"] == "pin" and b["length"] > 1.4 * b["width"]:
+                # A lying two-tone piece: +local Y points up in the zero-angle SVG.
+                shapes["pin"] = (f'<rect x="-.38" y="-.45" width=".76" height=".9" rx=".18"/>'
+                                 f'<path d="M-.38 0V-.27Q-.38 -.45 -.2 -.45H.2Q.38 -.45 .38 -.27V0Z" fill="{accent}"/>')
+            out.append(shapes[art["shape"]] + "</g>")
     for s in field["segments"]:
         a,b=xy(s["x1"],s["y1"]); c,d=xy(s["x2"],s["y2"]); color=paint(s)
         dash=' stroke-dasharray="5 4"' if not s["sensor_visible"] else ""

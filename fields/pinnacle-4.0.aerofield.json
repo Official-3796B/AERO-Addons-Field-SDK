@@ -11,13 +11,14 @@
     "perimeter": "RECF nominal 12 ft field; selected legal VEX Portable Competition Field Perimeter 276-8242 inner dimension 140.40 in, 11.54 in wall height measured from supporting surface. Other permitted perimeters may differ.",
     "measurements": "Manual approximate heights: goals 3.25, 5.77, 8.77 in; pin 6.50 x 3.02 in; cup 6.48 x 3.16 in. Fixture centers estimated from Figure 3.0.2 and 23.4 in tile grid. Goal width, roller and loader height and footprint are schematic estimates, not CAD.",
     "tolerance": "Manual section 7.3.2 permits placement variation of +/-1 in. Measure the actual field and sensor heights before depending on close clearances. Perimeter returns assume reflective surfaces; transparent legal walls may not return a usable distance.",
-    "geometry_semantics": "Solid and sensor-visible means stationary approximate fixture envelope. Movable pins, cups, and stacks are visual-only in the static model; collisions and range readings from moved scoring objects are not simulated. Roller state and loader movement are not simulated.",
-    "start_layout": "Common solo and alliance setup per Figure 3.0.2. Off-field supplies and robot preloads omitted. Color overlays illustrate two-tone pieces; nesting depths and slopes are approximations.",
+    "geometry_semantics": "15 fixed fixtures keep their rectangular envelopes. Sixteen loose pins and four isolated cups can be pushed and sensed at their current pose and height. Goal/corner-group contents are artwork only; stacked play, tip-over, roller rotation and loader articulation are not modeled.",
+    "start_layout": "Setup per Figure 3.0.2. Two-tone loose pin colors travel with the pin. Off-field supplies and robot preloads are omitted. Standing/nested pieces and fixture surfaces are schematic; orientation and spacing follow the existing model.",
     "cup_count_note": "Figure 3.0.2 shows 16 cups on the fixed starting layout (four 3-cup groups plus four singles). The count table gives 20 on-field; the four robot-held preload cups shown beside the driver boxes account for the difference. Robot preload placement is not modeled.",
     "roller_states": "All four face yellow into the field initially. Red-zone and Neutral 2 red outward, blue down; blue-zone and Neutral 1 blue outward, red down.",
     "source_figure": "https://games.recf.org/manuals/uploads/d94a93c4-bb90-4bee-9234-cd4ac32c91e2.png",
     "tile_pitch_in": 23.4,
-    "updated": "2026-12-29"
+    "updated": "2026-12-31",
+    "physics_calibration": "SIM practice baselines only (not measured or official): lying pin 0.22 lb, friction 0.34, restitution 0.05; standing single cup 0.18 lb, friction 0.39, restitution 0.03. Compare slide distance on your actual tiles and replace these values before drawing conclusions about a route."
   },
   "elements": [
     {
@@ -88,7 +89,11 @@
       "z_max": 3.25,
       "solid": true,
       "sensor_visible": true,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-red-0-start-pin",
@@ -102,7 +107,11 @@
       "z_max": 6.75,
       "solid": false,
       "sensor_visible": false,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-blue-0",
@@ -116,7 +125,11 @@
       "z_max": 3.25,
       "solid": true,
       "sensor_visible": true,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-blue-0-start-pin",
@@ -130,7 +143,11 @@
       "z_max": 6.75,
       "solid": false,
       "sensor_visible": false,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-red-2",
@@ -144,7 +161,11 @@
       "z_max": 3.25,
       "solid": true,
       "sensor_visible": true,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-red-2-start-pin",
@@ -158,7 +179,11 @@
       "z_max": 6.75,
       "solid": false,
       "sensor_visible": false,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-blue-2",
@@ -172,7 +197,11 @@
       "z_max": 3.25,
       "solid": true,
       "sensor_visible": true,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-blue-2-start-pin",
@@ -186,7 +215,11 @@
       "z_max": 6.75,
       "solid": false,
       "sensor_visible": false,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-neutral-1",
@@ -200,7 +233,11 @@
       "z_max": 5.77,
       "solid": true,
       "sensor_visible": true,
-      "color": "#343A40"
+      "color": "#343A40",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-neutral-1-start-pin",
@@ -214,7 +251,11 @@
       "z_max": 9.27,
       "solid": false,
       "sensor_visible": false,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-neutral-2",
@@ -228,7 +269,11 @@
       "z_max": 5.77,
       "solid": true,
       "sensor_visible": true,
-      "color": "#343A40"
+      "color": "#343A40",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-neutral-2-start-pin",
@@ -242,7 +287,11 @@
       "z_max": 9.27,
       "solid": false,
       "sensor_visible": false,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "goal-center",
@@ -256,7 +305,11 @@
       "z_max": 8.77,
       "solid": true,
       "sensor_visible": true,
-      "color": "#343A40"
+      "color": "#343A40",
+      "appearance": {
+        "shape": "goal",
+        "accent_color": "#E8EDF0"
+      }
     },
     {
       "id": "goal-center-start-pin",
@@ -270,7 +323,11 @@
       "z_max": 12.27,
       "solid": false,
       "sensor_visible": false,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      }
     },
     {
       "id": "loader-red-north",
@@ -284,7 +341,11 @@
       "z_max": 11.0,
       "solid": true,
       "sensor_visible": true,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "box",
+        "accent_color": "#DDE4EB"
+      }
     },
     {
       "id": "loader-red-south",
@@ -298,7 +359,11 @@
       "z_max": 11.0,
       "solid": true,
       "sensor_visible": true,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "box",
+        "accent_color": "#DDE4EB"
+      }
     },
     {
       "id": "loader-blue-north",
@@ -312,7 +377,11 @@
       "z_max": 11.0,
       "solid": true,
       "sensor_visible": true,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "box",
+        "accent_color": "#DDE4EB"
+      }
     },
     {
       "id": "loader-blue-south",
@@ -326,7 +395,11 @@
       "z_max": 11.0,
       "solid": true,
       "sensor_visible": true,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "box",
+        "accent_color": "#DDE4EB"
+      }
     },
     {
       "id": "roller-red",
@@ -340,7 +413,11 @@
       "z_max": 13,
       "solid": true,
       "sensor_visible": true,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "roller",
+        "accent_color": "#59636A"
+      }
     },
     {
       "id": "roller-neutral-1",
@@ -354,7 +431,11 @@
       "z_max": 13,
       "solid": true,
       "sensor_visible": true,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "roller",
+        "accent_color": "#59636A"
+      }
     },
     {
       "id": "roller-neutral-2",
@@ -368,7 +449,11 @@
       "z_max": 13,
       "solid": true,
       "sensor_visible": true,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "roller",
+        "accent_color": "#59636A"
+      }
     },
     {
       "id": "roller-blue",
@@ -382,7 +467,11 @@
       "z_max": 13,
       "solid": true,
       "sensor_visible": true,
-      "color": "#E7C83C"
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "roller",
+        "accent_color": "#59636A"
+      }
     },
     {
       "id": "cup-single-west",
@@ -394,9 +483,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 6.48,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#969EA4"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.18,
+        "friction": 0.39,
+        "restitution": 0.03
+      }
     },
     {
       "id": "cup-single-east",
@@ -408,9 +507,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 6.48,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#969EA4"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.18,
+        "friction": 0.39,
+        "restitution": 0.03
+      }
     },
     {
       "id": "cup-single-north",
@@ -422,9 +531,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 6.48,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#969EA4"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.18,
+        "friction": 0.39,
+        "restitution": 0.03
+      }
     },
     {
       "id": "cup-single-south",
@@ -436,9 +555,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 6.48,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#969EA4"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.18,
+        "friction": 0.39,
+        "restitution": 0.03
+      }
     },
     {
       "id": "cup-red-north-0",
@@ -452,7 +581,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-red-north-1",
@@ -466,7 +599,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-red-north-2",
@@ -480,7 +617,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "pin-red-blue-red-north",
@@ -494,7 +635,11 @@
       "z_max": 10.0,
       "solid": false,
       "sensor_visible": false,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      }
     },
     {
       "id": "cup-red-south-0",
@@ -508,7 +653,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-red-south-1",
@@ -522,7 +671,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-red-south-2",
@@ -536,7 +689,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "pin-red-blue-red-south",
@@ -550,7 +707,11 @@
       "z_max": 10.0,
       "solid": false,
       "sensor_visible": false,
-      "color": "#2784C2"
+      "color": "#2784C2",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      }
     },
     {
       "id": "cup-blue-north-0",
@@ -564,7 +725,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-blue-north-1",
@@ -578,7 +743,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-blue-north-2",
@@ -592,7 +761,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "pin-red-blue-blue-north",
@@ -606,7 +779,11 @@
       "z_max": 10.0,
       "solid": false,
       "sensor_visible": false,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      }
     },
     {
       "id": "cup-blue-south-0",
@@ -620,7 +797,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-blue-south-1",
@@ -634,7 +815,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "cup-blue-south-2",
@@ -648,7 +833,11 @@
       "z_max": 6.48,
       "solid": false,
       "sensor_visible": false,
-      "color": "#969EA4"
+      "color": "#969EA4",
+      "appearance": {
+        "shape": "cup",
+        "accent_color": "#DAE3E8"
+      }
     },
     {
       "id": "pin-red-blue-blue-south",
@@ -662,7 +851,11 @@
       "z_max": 10.0,
       "solid": false,
       "sensor_visible": false,
-      "color": "#D44748"
+      "color": "#D44748",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      }
     },
     {
       "id": "pin-red-north-outer",
@@ -674,23 +867,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-red-north-outer-colored-half",
-      "kind": "pin-color",
-      "x": -51.675,
-      "y": -46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 270,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-red-north-inner",
@@ -702,23 +891,19 @@
       "rotation": 90,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-red-north-inner-colored-half",
-      "kind": "pin-color",
-      "x": -41.925,
-      "y": -46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 90,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-red-south-outer",
@@ -730,23 +915,19 @@
       "rotation": 90,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-red-south-outer-colored-half",
-      "kind": "pin-color",
-      "x": 51.675,
-      "y": -46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 90,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-red-south-inner",
@@ -758,23 +939,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-red-south-inner-colored-half",
-      "kind": "pin-color",
-      "x": 41.925,
-      "y": -46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 270,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-blue-north-outer",
@@ -786,23 +963,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-blue-north-outer-colored-half",
-      "kind": "pin-color",
-      "x": -51.675,
-      "y": 46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 270,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-blue-north-inner",
@@ -814,23 +987,19 @@
       "rotation": 90,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-blue-north-inner-colored-half",
-      "kind": "pin-color",
-      "x": -41.925,
-      "y": 46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 90,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-blue-south-outer",
@@ -842,23 +1011,19 @@
       "rotation": 90,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-blue-south-outer-colored-half",
-      "kind": "pin-color",
-      "x": 51.675,
-      "y": 46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 90,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-blue-south-inner",
@@ -870,23 +1035,19 @@
       "rotation": 270,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-blue-south-inner-colored-half",
-      "kind": "pin-color",
-      "x": 41.925,
-      "y": 46.8,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 270,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-west-north-outer",
@@ -898,23 +1059,19 @@
       "rotation": 225.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-diagonal-west-north-outer-colored-half",
-      "kind": "pin-color",
-      "x": -27.2007,
-      "y": -27.2007,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 225.0,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-west-north-inner",
@@ -926,9 +1083,19 @@
       "rotation": 45.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-west-south-outer",
@@ -940,23 +1107,19 @@
       "rotation": 135.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-diagonal-west-south-outer-colored-half",
-      "kind": "pin-color",
-      "x": 27.2007,
-      "y": -27.2007,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 135.0,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-west-south-inner",
@@ -968,9 +1131,19 @@
       "rotation": 315.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-east-north-outer",
@@ -982,23 +1155,19 @@
       "rotation": 315.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-diagonal-east-north-outer-colored-half",
-      "kind": "pin-color",
-      "x": -27.2007,
-      "y": 27.2007,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 315.0,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#2784C2"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#2784C2"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-east-north-inner",
@@ -1010,9 +1179,19 @@
       "rotation": 135.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-east-south-outer",
@@ -1024,23 +1203,19 @@
       "rotation": 45.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
-    },
-    {
-      "id": "pin-diagonal-east-south-outer-colored-half",
-      "kind": "pin-color",
-      "x": 27.2007,
-      "y": 27.2007,
-      "width": 3.02,
-      "length": 3.25,
-      "rotation": 45.0,
-      "z_min": 0,
-      "z_max": 3.03,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#D44748"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#D44748"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     },
     {
       "id": "pin-diagonal-east-south-inner",
@@ -1052,9 +1227,19 @@
       "rotation": 225.0,
       "z_min": 0,
       "z_max": 3.02,
-      "solid": false,
-      "sensor_visible": false,
-      "color": "#E7C83C"
+      "solid": true,
+      "sensor_visible": true,
+      "color": "#E7C83C",
+      "appearance": {
+        "shape": "pin",
+        "accent_color": "#E7C83C"
+      },
+      "physics": {
+        "body": "dynamic",
+        "mass_lb": 0.22,
+        "friction": 0.34,
+        "restitution": 0.05
+      }
     }
   ],
   "segments": [

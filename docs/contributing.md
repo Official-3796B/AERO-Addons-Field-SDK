@@ -7,7 +7,7 @@ The Field SDK is separate from the simulator source and the encrypted AERO Addon
 1. Verify interior width/height, coordinates and units (inches).
 2. Document source/provenance, measurement date and approximate geometry. Do not imply official endorsement.
 3. Give distinct IDs to the objects, check rotations/dimensions and appropriate z-ranges.
-4. Model movable/decorative objects as nonblocking unless the intended approximation explicitly includes a fixed obstacle.
+4. Distinguish a decorative marker from a fixed obstruction and a pushable piece. For a movable piece, record its mass, material assumptions, height and actual footprint. Run the [straight, offset and wall-pinch checks](modeling.md#test-on-the-field) and note whether evidence is simulated or measured.
 5. Never duplicate the automatic field perimeter or insert foreign code/assets/URLs to fetch.
 6. Run the SDK validator, unit tests, and generate the preview.
 7. Import into a current AERO Addons SIM build when available. Test multiple starting positions, both directions and sensors at known mounting heights. Check that visuals and distance/collision geometry align.

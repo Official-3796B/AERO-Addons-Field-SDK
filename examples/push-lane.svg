@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="622" viewBox="0 0 744 622">
+<rect width="100%" height="100%" fill="#10151e"/>
+<text x="52" y="30" fill="#e7f2fc" font-size="18" font-family="sans-serif">Workshop push lane</text>
+<rect x="52" y="76" width="640" height="480" fill="#293240" stroke="#cad4e0" stroke-width="2"/>
+<path d="M364 316h16m-8-8v16" stroke="#90a4b8" fill="none"/>
+<path d="M52 556L52 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M212 556L212 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M372 556L372 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M532 556L532 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M692 556L692 76" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 476L692 476" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 316L692 316" stroke="#91a1b2" opacity=".16" fill="none"/>
+<path d="M52 156L692 156" stroke="#91a1b2" opacity=".16" fill="none"/>
+<polygon points="298.66667,196 298.66667,169.33333 445.33333,169.33333 445.33333,196" fill="#345C86" fill-opacity=".72" stroke="#345C86" stroke-width="1.2"><title>target-rail (fixed-rail)</title></polygon>
+<g transform="translate(372 182.66667) rotate(0) scale(146.66667 26.66667)" fill="#345C86" stroke="#B8D4ED" stroke-width=".055">
+<rect x="-.41" y="-.41" width=".82" height=".82" rx=".07"/><path d="M-.32 -.3H.28" fill="none"/></g>
+<polygon points="362,326 362,306 382,306 382,326" fill="#E49A51" fill-opacity=".72" stroke="#E49A51" stroke-width="1.2"><title>orange-piece (practice-object)</title></polygon>
+<g transform="translate(372 316) rotate(0) scale(20 20)" fill="#E49A51" stroke="#FFDC9F" stroke-width=".055">
+<ellipse rx=".44" ry=".46"/><ellipse rx=".22" ry=".24" fill="none"/></g>
+<text x="52" y="587" fill="#d7e1ed" font-size="13" font-family="sans-serif">96 × 72 in | +X right, +Y up | dashed = sensor-invisible</text>
+<text x="52" y="607" font-size="12" fill="#91a4b6" font-family="sans-serif">Approximation; verify measurements before use.</text>
+</svg>

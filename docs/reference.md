@@ -35,6 +35,21 @@ All properties required unless marked optional:
 | `solid` | Whether represented footprint participates in planar collision. |
 | `sensor_visible` | Whether the surface participates in simulated distance rays. |
 | `color` | Optional sRGB `#RRGGBB` string; presentation only. |
+| `physics` | Optional closed object. No property means the existing fixed/decorative behavior. See below. |
+| `appearance` | Optional closed object: required `shape` (`box`, `pin`, `cup`, `goal`, or `roller`) plus optional `accent_color` in `#RRGGBB`. Uses the element's footprint, rotation and base `color` for top-view art only. |
+
+### Physics descriptor
+
+When included, **all four keys** are required. They belong on an element, never on a segment or the field root.
+
+| Key | Units / range | Meaning |
+|---|---|---|
+| `body` | `static` or `dynamic` | A static element stays anchored. A dynamic element starts at the authored pose and can be displaced by planar contact; requires `solid:true`. |
+| `mass_lb` | pound-mass, finite, >0 and ≤10000 | Mass of the whole movable object, not a force or density. A static body remains immovable for every allowed mass. |
+| `friction` | dimensionless 0–1 inclusive | Floor drag (sliding and angular resistance), not a replacement for a rubber contact-material model; tune by comparing travel after release. |
+| `restitution` | dimensionless 0–1 inclusive | Normal rebound against a fixture. A pair of movable bodies uses the smaller coefficient. This is not a motor gain. |
+
+Maximum 64 dynamic elements across the package. Independent of body type, rays use the `sensor_visible` and `z_min`/`z_max` flags; art is not sensor geometry. Old fields without either descriptor retain the previous behavior. Older strict readers reject the new keys; if you ship a legacy version, publish it separately and label any lost behavior.
 
 At rotation θ, transform local point (u,v) to field coordinates:
 
@@ -61,18 +76,18 @@ No duplicate segments with identical endpoints/elevation (endpoint order doesn't
 
 ## How simulation uses geometry
 
-The automatic perimeter is a closed bounding rectangle. Boxes/segments marked `solid` can obstruct the simulated robot footprint regardless of visual colors. The planar collision approximation is not full 3-D contact (e.g. driving under an overhead element). For an overhead support intended not to block the robot, mark it non-solid and set its heights for sensor rays; validate the result in SIM. The distance sensor's height determines whether it can intersect the shape's vertical range. A ray missing every visible obstacle continues toward the perimeter or exceeds its configured maximum range.
+The automatic perimeter is a closed bounding rectangle. The kind `perimeter` is reserved for generated walls. Boxes/segments marked `solid` can obstruct the simulated robot footprint regardless of visual colors. The planar collision approximation is not full 3-D contact (e.g. driving under an overhead element). For an overhead support intended not to block the robot, mark it non-solid and set its heights for sensor rays; validate the result in SIM. The distance sensor's height determines whether it can intersect the shape's vertical range. A ray missing every visible obstacle continues toward the perimeter or exceeds its configured maximum range.
 
 These two flags are deliberately independent:
 
 | solid | sensor_visible | Intended approximation |
 |---|---|---|
-| true | true | Fixed physical obstacle expected to return range measurements. |
-| true | false | Fixed obstacle excluded from the distance-sensor model. |
+| true | true | Physical obstacle expected to return range measurements. |
+| true | false | Obstacle excluded from the distance-sensor model. |
 | false | true | A sensor-visible structure without planar collision, e.g. elevated rail. |
 | false | false | Flat marking, decorative region, or nominal nonblocking movable object placement. |
 
-This data format is intentionally simple, deterministic, and safe to validate offline. It does not define force transfer, object movement, scoring, occluded visual meshes, lighting or material physics. A matched simulator estimate is not measured real-world ground truth.
+This data format is intentionally simple, deterministic, and safe to validate offline. Its opt-in body properties describe approximate planar motion, not predicted scores, grasping, lift, tip-over, stacking, or arbitrary meshes. See the [step-by-step modeling guide](modeling.md). A matched simulator estimate is not measured real-world ground truth.
 
 ## Integration
 

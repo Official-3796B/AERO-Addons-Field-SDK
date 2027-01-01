@@ -65,7 +65,7 @@ Add each physical obstacle as its own rectangular element. For example, to add a
 
 Paste that object into `elements`. For multiple objects separate the JSON objects with commas; do not leave trailing commas. Use a unique descriptive ID. Use meaningful kinds such as `goal`, `loader`, `roller`, `pin`, `cup`, `tape`, or `obstacle`. The string is a label, not executable logic. Flags, not the label, govern collision and sensor participation.
 
-For a flat marking visible only on the map: `z_min:0`, `z_max:0`, `solid:false`, `sensor_visible:false`. For an initially marked movable object, use nonblocking/sensor-invisible or clearly document that it is a static approximation. The file does not specify dynamic object movement, interaction, scoring or friction.
+For a flat marking visible only on the map: `z_min:0`, `z_max:0`, `solid:false`, `sensor_visible:false`. For a loose piece that should move in a supported simulator, use a solid rectangular element with an explicit dynamic body. For a start marker only, keep it nonblocking and sensor-invisible. [Modeling a push lane](modeling.md) explains the choice, artwork, material parameters and contact tests.
 
 Complex shapes (curves, rounded goals, ramps) may be approximated with multiple boxes/segments. Prefer the smallest number needed for the desired collision and range approximation. Overlapping collision geometry should only be present when a real obstacle has multiple pieces. Do not use visual blocks to fill an open structure.
 

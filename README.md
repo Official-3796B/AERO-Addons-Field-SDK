@@ -2,7 +2,9 @@
 
 Create field layouts for **AERO Addons SIM** using a small, cross-platform, self-contained data format. The SDK is an independent authoring tool. It contains no SIM, Marketplace, Depot, or robot firmware source, no account/password data, and no private assets.
 
-A field package describes the geometry of an arena as oriented rectangular objects (goals, obstacles, starting objects, markings) and straight structural segments. The simulator reads geometry to draw its field, test collisions and model distance-sensor visibility. Geometry is independent of robot code and features.
+A field package describes an arena as oriented rectangular objects (goals, obstacles, starting objects, markings) and straight structural segments. The simulator reads geometry to draw its field, test collisions and model distance-sensor visibility. Geometry is independent of robot code and features.
+
+**SDK 1.1.0** adds optional physics and modeled appearances to schema version 1. Existing field packages remain valid without conversion. Older strict validators and SIM builds reject the new properties; use a field-model-compatible SIM build for new packages. See [release notes](CHANGELOG.md).
 
 ## Quick start
 
@@ -20,11 +22,17 @@ Existing outputs are not overwritten unless you explicitly use `--force`. Never 
 
 ![Synthetic example](examples/training-field.svg)
 
-The example is **synthetic**; it is intentionally not a representation of a real competition field. It has an obstacle, rotated goal, flat tape marking, and raised open support.
+For a real competition-oriented example, see the independently approximated [Pinnacle 4.0 field package](fields/pinnacle-4.0.aerofield.json), its [provenance and limitations](docs/pinnacle-4.0.md), and [preview](docs/pinnacle-4.0-preview.svg).
+
+The training example is **synthetic**; it is intentionally not a representation of a real competition field. It has an obstacle, rotated goal, flat tape marking, and raised open support.
 
 ## Included Pinnacle field
 
-[RECF Achieve Pinnacle v4.0 field](fields/pinnacle-4.0.aerofield.json) is included in AERO Addons SIM v0.2.0 and can be imported as a package. [Geometry source, calibration instructions and original preview](docs/pinnacle-4.0.md) explain the 140.40-inch nominal interior, orientation, game elements, and which measurements are approximate.
+[RECF Achieve Pinnacle v4.0 field](fields/pinnacle-4.0.aerofield.json) is the current modeled version of the bundled Pinnacle field and can be imported into a field-model-compatible AERO Addons SIM build. Earlier releases included a static field version. [Geometry source, calibration instructions and preview](docs/pinnacle-4.0.md) explain the 140.40-inch nominal interior, orientation, game elements, and which measurements are approximate.
+
+## Build a pushable object
+
+[Model a push lane](docs/modeling.md) takes you from measurements to an appearance, a collision footprint, a movable pin, and a fixed rail. Try the complete [practice field](examples/push-lane.aerofield.json) or [view its static SDK preview](examples/push-lane.svg). Existing fields do not need conversion. Importing fields that use the new properties requires a SIM build with field-model support.
 
 ## Documentation
 

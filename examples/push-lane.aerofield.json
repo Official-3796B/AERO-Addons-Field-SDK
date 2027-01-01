@@ -1,0 +1,54 @@
+{
+  "approximation": true,
+  "elements": [
+    {
+      "appearance": {
+        "accent_color": "#B8D4ED",
+        "shape": "box"
+      },
+      "color": "#345C86",
+      "id": "target-rail",
+      "kind": "fixed-rail",
+      "length": 4,
+      "rotation": 0,
+      "sensor_visible": true,
+      "solid": true,
+      "width": 22,
+      "x": 0,
+      "y": 20,
+      "z_max": 8,
+      "z_min": 0
+    },
+    {
+      "appearance": {
+        "accent_color": "#FFDC9F",
+        "shape": "pin"
+      },
+      "color": "#E49A51",
+      "id": "orange-piece",
+      "kind": "practice-object",
+      "length": 3,
+      "physics": {
+        "body": "dynamic",
+        "friction": 0.35,
+        "mass_lb": 0.5,
+        "restitution": 0.05
+      },
+      "rotation": 0,
+      "sensor_visible": true,
+      "solid": true,
+      "width": 3,
+      "x": 0,
+      "y": 0,
+      "z_max": 5,
+      "z_min": 0
+    }
+  ],
+  "height": 72,
+  "name": "Workshop push lane",
+  "schema_version": 1,
+  "season": "Fictional practice",
+  "segments": [],
+  "source": "Synthetic calibration example. Shape and material values are illustrative, not competition measurements.",
+  "width": 96
+}

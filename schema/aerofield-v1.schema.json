@@ -75,7 +75,28 @@
       "maxItems": 512,
       "items": {
         "$ref": "#/$defs/element"
-      }
+      },
+      "contains": {
+        "type": "object",
+        "required": [
+          "physics"
+        ],
+        "properties": {
+          "physics": {
+            "type": "object",
+            "required": [
+              "body"
+            ],
+            "properties": {
+              "body": {
+                "const": "dynamic"
+              }
+            }
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 64
     },
     "segments": {
       "type": "array",
@@ -169,8 +190,39 @@
         },
         "color": {
           "$ref": "#/$defs/color"
+        },
+        "physics": {
+          "$ref": "#/$defs/physics"
+        },
+        "appearance": {
+          "$ref": "#/$defs/appearance"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "physics"
+            ],
+            "properties": {
+              "physics": {
+                "properties": {
+                  "body": {
+                    "const": "dynamic"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "solid": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
     },
     "segment": {
       "type": "object",
@@ -215,6 +267,62 @@
           "type": "boolean"
         },
         "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "physics": {
+      "type": "object",
+      "description": "Optional planar material/body descriptor. Absence retains original fixed/decorative behavior.",
+      "additionalProperties": false,
+      "required": [
+        "body",
+        "mass_lb",
+        "friction",
+        "restitution"
+      ],
+      "properties": {
+        "body": {
+          "enum": [
+            "static",
+            "dynamic"
+          ]
+        },
+        "mass_lb": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000
+        },
+        "friction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "restitution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "description": "Bounded top-view art style. Never changes the physical footprint.",
+      "additionalProperties": false,
+      "required": [
+        "shape"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "box",
+            "pin",
+            "cup",
+            "goal",
+            "roller"
+          ]
+        },
+        "accent_color": {
           "$ref": "#/$defs/color"
         }
       }
